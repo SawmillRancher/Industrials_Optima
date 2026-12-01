@@ -1,6 +1,6 @@
 # Model lessons: per-model nuances
 
-This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 33 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
+This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 34 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
 
 **How to use it:** before you build, find the two or three models most like the new company in the finder below and read their entries in full. Each entry links its lessons to playbook phases through the tags [sources] [extraction] [basis] [build] [bridges] [calibration] [BS/CF] [valuation] [QA] [tooling].
 
@@ -12,20 +12,20 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
 
 | Situation | Read |
 |---|---|
-| Multi-segment US GAAP industrial with organic / acquisition / FX growth | DHR, TMO, STE, LECO, ESAB, WWD, CW |
+| Multi-segment US GAAP industrial with organic / acquisition / FX growth | DHR, TMO, STE, LECO, ESAB, WWD, CW, ESE |
 | Single reportable segment (build by end market or revenue stream) | KRMN, LOAR, RBA, UBER |
 | Volume × price unit economics | MLM, VMC (tons × ASP), ODFL, SAIA (tons × rev/cwt), XPO, CHRW (shipments × AGP), RBA (GTV × take rate), UBER (gross bookings × take rate) |
-| Backlog, book-to-bill and government contracts | BWXT, HII, CW, WAB |
+| Backlog, book-to-bill and government contracts | BWXT, HII, CW, WAB, ESE |
 | Serial acquirer (M&A lever, acquired vs organic) | HEI, LOAR, TDY, WCN, CSGP |
-| Large pending or just-closed deal | DHR (Masimo, StatLab), CTAS (UniFirst), CHRW (RXO pro forma tab), MLM (LNA), CSGP (Zonda), UBER (Delivery Hero), ESAB (Eddyfi), TMO |
-| Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM |
-| Adjusted-measure definition changed over time | TDY, LOAR, RBA, MLM, VMC, CPRT, LECO |
+| Large pending or just-closed deal | ESE (Megger, closed day one of the forecast year), DHR (Masimo, StatLab), CTAS (UniFirst), CHRW (RXO pro forma tab), MLM (LNA), CSGP (Zonda), UBER (Delivery Hero), ESAB (Eddyfi), TMO |
+| Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM, ESE (four divestitures, hybrid recast) |
+| Adjusted-measure definition changed over time | TDY, LOAR, RBA, MLM, VMC, CPRT, LECO, ESE |
 | Company publishes no non-GAAP measures or no guidance | ODFL, HEI, BC, RMS, DHR (EBITDA), STE (EBITDA) |
 | Operating-ratio guidance (trucking / LTL) | SAIA, ODFL, XPO, TFII |
 | IFRS, non-USD, or not an SEC registrant | ONON (CHF, 20-F), RMS (EUR, AMF filings), BC (EUR), TFII (40-F) |
 | Half-year reporter | RMS, BC |
 | Recent IPO (short history from the prospectus) | LOAR, ONON, KRMN |
-| Non-December fiscal year / 52–53-week years | STE (Mar), CTAS (May), HEI (Oct), WWD (Sep), CPRT (Jul), TDY (52/53-week) |
+| Non-December fiscal year / 52–53-week years | STE (Mar), CTAS (May), HEI (Oct), WWD (Sep), ESE (Sep), CPRT (Jul), TDY (52/53-week) |
 | Net-cash balance sheet | RMS, CPRT, ODFL |
 | Convertibles, mandatory preferred, two-class EPS, dual-class shares | ESAB, BWXT (convertibles / MCPS), RBA (participating preferred), ONON, HEI (share classes) |
 | Pension (CAS / FAS, non-service income) | HII, CW |
@@ -165,6 +165,57 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
   - [calibration] For EPS guidance, back-solve the required adjusted EBIT through tax and interest, then solve the margin Δ.
   - [valuation] When FY end ≈ valuation date, roll the DCF: that FY is the base year and net debt is taken at its end.
   - [BS/CF] Add a revolver-headroom memo row so the minimum-cash plug can't silently exceed the commitment.
+
+### ESE — ESCO Technologies (MLM template 6-Oct-26 via WWD kit; US GAAP / USD m / FY ends 30-Sep)
+- **Coverage & basis:**
+  - History: FY2006–12 annual and Q1/13–Q4/26 quarterly. Q1–Q4/27E are calibrated to the FY27 outlook, then FY2028E–31E. CIK 866706 (ESCO Electronics before 2000).
+  - FY2005–13 10-Ks hold the statements in Exhibit 13. FY2006–12 take the following year's 10-K (income statement and segment note in USD m to one decimal; checks use ±0.25).
+  - Hybrid recast basis: a year adopts the following year's comparatives only if Σ quarters = year for net sales and every segment.
+    - Recast: FY2013 (Aclara), FY2016, FY2019 (Technical Packaging), FY2020–23 and FY2025 (VACCO).
+    - Kept as originally reported: FY2015 (the TP segment was formed in Q2 FY16) and FY2024 (only Q3/Q4 were re-presented ex-VACCO).
+  - The company silently restated FY2020 in FY2021 (net sales 732.9 → 730.5; net earnings 102.0 → 99.4); XBRL latest-filed facts agree.
+- **Operating build:**
+  - Three segments (A&D, USG legacy, Test) at sales × "as adjusted" segment EBIT margin, plus a Megger block and adjusted corporate.
+  - Segment names changed: Communications → USG (FY2008), Filtration → A&D (FY2020). Technical Packaging FY2015–18 is memo.
+  - Entered orders and backlog by segment come from every release, as originally reported. They don't tie to recast sales, so book-to-bill uses the backlog table's own sales row.
+- **Bridges & definitions:**
+  - ESCO has no operating-income line; EBIT = EBT + interest.
+  - Adjusted items are published by location, not category (segment GAAP vs adjusted EBIT, corporate, interest, tax), so the bridge is: D&A − "As Adj" D&A (acquisition amortization, added back from FY2025) + other items.
+  - Adjusted EPS is published from Q1 FY13, per share only until FY2014, so $m = EPS × diluted shares. Adjusted net earnings are tabled from FY2015. EBITDA is published from Q2 FY17, adjusted EBITDA from Q3 FY17.
+  - FY2024 adjusted EPS was re-presented on the FY2025 definition ($4.18 → $4.77). It is kept as a memo row because the year stays as originally reported.
+- **Data quirks & corrections:**
+  - The EBITDA tables switch column layout (GAAP / GAAP / adj / adj vs interleaved, plus three-value rows when one side has no adjustments); the layout is read from the header.
+  - The Q3 FY13 balance sheet labels held-for-sale liabilities "Assets held for sale".
+  - The Q4 FY15 release has no three-month columns, so Q4 = FY − 9M with shares 4 × FY − ΣQ1–3.
+  - Quarterly DPS is XBRL-tagged only to FY2020; after that it comes from the release dividend announcements.
+  - 1,626 data checks; 6 documented exceptions (orders across disc-ops years, FY2017 Q1 adjustments not published, XBRL revenue tags on the recast basis).
+- **Deals & special blocks:**
+  - Megger (UK, utility test) closed 1-Oct-2026, day one of FY27: $922m cash + 5.10m shares (~$2.3bn), ~14x 2026 EBITDA including ~$60m synergies, ~$590m 2026 revenue.
+  - FY27 Megger revenue ($640–660m) is guided and phased on legacy-USG seasonality.
+  - The standalone margin (~15%) is derived from the deal terms, with synergies phased.
+  - The FY26 10-K calls the PPA impracticable to disclose, so an illustrative PPA (45% intangibles over 15 years, DTL 25%) is flagged "replace with Q1 FY27 10-Q".
+  - New $1.5bn senior secured facilities (revolver / TLA / TLB) with ~$1.0bn drawn at close.
+- **Calibration & scenarios:**
+  - Segments are driven from their own guided growth (A&D, USG organic, Test) plus Megger revenue; one Δ closes to total sales ($2.05–2.09bn).
+  - Margin Δs: Q1 solved to the Q1 adjusted-EPS guide ($1.85–1.95), Q2–Q4 to FY ($9.40–9.70).
+  - The adjusted EBIT / EBITDA margin guides are information rows and land on the mid-points.
+  - Interest ($61–63m) and the tax rate (22.5%) are point estimates.
+- **Balance sheet, cash & capital:**
+  - FY2027E is rolled from 30-Sep-2026 + flows + PPA; acquired NWC is excluded from ΔNWC.
+  - Surplus cash prepays the facilities to a $100m minimum.
+  - Buybacks plug to 1.5x / 1.0x / 0.5x net debt / adjusted EBITDA from FY2028. ESCO historically repurchases little; M&A $150–250m a year is the first use of cash.
+  - DPS has been flat at $0.32 since FY2010.
+- **Valuation:**
+  - $250 user-provided price; the latest SEC price was $229.44 (Form 4, 16-Nov-2026).
+  - DCF: FY2026A base with net debt at 30-Sep-2026 (pre-close, net cash). FY2027E UFCF deducts the $922m cash. The post-deal share count (31.1m) is used, and the share consideration is added to opening IC.
+  - Result: $233 (−7%); Bull $260, Bear $188.
+- **Reusable lessons:**
+  - [basis] Before adopting following-year comparatives for a year, test Σ quarters = year on revenue and every segment. Mid-year divestitures and segment formations leave quarters on mixed bases; keep that year as originally reported and store the re-presented KPI in a memo row.
+  - [extraction] When one release layout persists for 15+ years, parse every table's current and prior-year columns into a raw store (`_releases.json`) with per-release self-checks; read reconciliation column order from the header, never by position.
+  - [sources] Older 10-Ks may put the financial statements in Exhibit 13; fetch it with the primary document.
+  - [calibration] With a Q1 guide and a FY guide, emit only the relevant Δ reference in each quarter's formula. `IF(q=1, Δ1, Δ2)` referencing both creates a static circular reference.
+  - [valuation] For a deal closing on day one of the forecast year: valuation net debt at the prior FY end, the cash consideration in year-1 UFCF, the share consideration in the share count and in opening IC.
+  - [QA] Clear the template's Bull / Bear snapshot numbers before writing snapshots. Numeric residue is invisible to `residue_scan.py`.
 
 ### HII — Huntington Ingalls Industries (DSV template, US GAAP as reported / USD millions / FY Dec)
 - **Coverage & basis:** 2015–1H26 from 10-K/10-Q XBRL and 8-K Ex. 99.1 (CIK 0001501585). FY2015–16 are as originally reported; FY2017+ are as recast for ASU 2017-07 in the 2018 10-K (non-service pension moved below OI). Technical Solutions was formed Dec-2016 (renamed Mission Technologies 2022). Q1–Q3/15 stay on the original "Other" basis; Q4/15 and FY2015 are recast. Q4 = FY − 9M. Restricted cash is included from FY2019. Unbilled receivables are separate from FY2017 (ASC 606).
