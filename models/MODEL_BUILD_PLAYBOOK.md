@@ -1,8 +1,8 @@
 # Three-statement model build playbook
 
-The standard process for building a new company model from scratch. It folds in everything learned across the 33 models built
+The standard process for building a new company model from scratch. It folds in everything learned across the 34 models built
 so far (TFI, Copart ×2, R&Y, HII, RBA, TDY, KRMN, MLM, VMC, RMS, CLH, WAB, XPO, CHRW, ODFL, SAIA, BC, WCN, HEI, LOAR, ONON,
-CSGP, DHR, TMO, CTAS, STE, UBER, LECO ×2, BWXT, CW, ESAB, WWD). Section 5 holds the rules consolidated from every build.
+CSGP, DHR, TMO, CTAS, STE, UBER, LECO ×2, BWXT, CW, ESAB, WWD, HXL). Section 5 holds the rules consolidated from every build.
 
 Use it with:
 - **Template workbook:** [`templates/MLM_Model.xlsx`](templates/MLM_Model.xlsx), the current MLM template (6-Oct-2026 version: reworked DCF, Bull-Base-Bear buyback rows).
@@ -69,7 +69,7 @@ Copy this section into the new model's PR description or working notes and tick 
 ### Phase 1 — Source collection
 - [ ] `make_index.py`: build `filings.csv` from the EDGAR submissions JSON: 10-K, 10-Q, 8-K Item 2.02 Ex. 99.1, deal 8-Ks, S-4/424B3, 424B4 IPO prospectus, 20-F/40-F/6-K for foreign filers.
 - [ ] `fetch.py`: download into `$<TICKER>_SRC` (outside the repo; raw filings are not committed). Use a User-Agent, throttle, and retry/back off on 503s.
-- [ ] `h2t.py`: convert HTML to text (one table row per line, cells joined by ` | `). Known quirk: a dropped ")" means "(25,433" is negative, and "—" is zero.
+- [ ] `h2t.py`: convert HTML to text (one table row per line, cells joined by ` | `). Known quirk: a dropped ")" means "(25,433" is negative, and "—" is zero. Strip `<img>` tags first and confirm each converted release still contains its statement headings (see 5.1).
 - [ ] Download the XBRL company facts JSON (`data.sec.gov/api/xbrl/companyfacts/CIK##########.json`) for cross-checks and for items releases omit (D&A, SBC, deferred tax, shares outstanding, DPS).
 - [ ] Collect the latest guidance / outlook (release text, mid-quarter updates such as ODFL's Item 7.01, investor-day targets). Note anything that is not verifiable from EDGAR (for example call transcripts) as unverified.
 - [ ] For acquired or pending targets, collect the target's own filings (Masimo for DHR, UniFirst for CTAS, RXO for CHRW).
@@ -272,10 +272,11 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
 - Saving with openpyxl drops chart formatting. Re-inject the template chart XML after every save.
 - Files without cached values look blank in viewers. Store calculated values.
 - `libreoffice-core` cannot open .xlsx; install `libreoffice-calc`.
+- HTML-to-text conversion that silently drops most of a release (an `<img>` tag before the tables). Check for the statement headings after converting.
 
 ---
 
-## 5. Lessons from all 33 builds
+## 5. Lessons from all 34 builds
 
 These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`](MODEL_LESSONS.md). Each was found independently in one or more builds; the models that taught it are in brackets. They extend the checklist in section 3, and where the two disagree, this section wins.
 
@@ -288,6 +289,8 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
   - Working capital from a single-line CFO = CFO − NI − D&A − SBC − deferred tax, using XBRL for the components and noting missing tags. [WWD]
   - Recast Q4 = FY recast − 9M recast; quarters that were never recast stay blank. [LECO]
   - Each derivation is noted in the cell comment.
+- **HTML-to-text can truncate silently.** A logo `<img>` tag made lxml drop everything after the first table row in eight Hexcel releases, with no error. Strip `<img>` tags, collapse whitespace inside cells (labels can wrap), and assert that every converted release contains its statement headings before parsing. [HXL]
+- **Check every exhibit of the earnings 8-K.** A second exhibit (Hexcel Ex. 99.2: sales by segment × market) can give a finer build than the release tables. [HXL]
 - **Narrative-only KPIs** (rounded y/y % in release text) need a quote-level source note per period and a stated rounding convention. [CHRW]
 - **Segment adjusting items published only for some periods** can be allocated from footnotes that name the segment, with each cell commented and tied to the published FY totals. [DHR]
 
@@ -353,6 +356,8 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
 - **Use mid-quarter operating-data 8-Ks** (Item 7.01 / 8.01) as current-quarter volume inputs. "Planning assumptions" without a revenue or profit guide are information rows, not solve targets. [XPO, SAIA, ODFL]
 - **Apply the Δ only to genuinely uncommitted lines** (retail rather than order-book wholesale). Constant-FX guidance needs a separate FX-translation Δ for the reporting-currency figure. EPS guidance made stale by post-guidance buybacks becomes an information row. [BC, ONON, BWXT]
 - **No guidance:** leave targets as optional blank inputs; don't invent them. [HEI, BC]
+- **One-sided guidance** ("greater than $195m", "less than $100m") is an information row with a model-minus-bound line, not a solve target. [HXL]
+- **Distorted prior-year quarter:** if year-end items skew the prior-year quarter's segment / corporate split, seed the remaining quarter from the YTD run-rate instead of prior-year quarter + drift. [HXL]
 
 ### 5.6 Balance sheet, cash and capital
 - **Current year with actual quarters:**
@@ -408,6 +413,7 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
 
 ### 5.8 QA
 - **Template residue is the most common defect.** At least 10 builds shipped MLM text in Bull-Base-Bear N26 / P40 comments or DCF rationale, and TFI kept Moog comments. `tools/residue_scan.py` is a hard gate. [CLH, WAB, SAIA, ODFL, WCN, LOAR, ONON, LECO, ESAB, STE, CTAS, UBER, TFI, CPRT]
+- **Residue tokens that are legitimately the new company's** are allowed, not edited away: `Model!CF2` when the build keeps the template columns, or a kit-source name that is part of the company's own history (Woodward in Hexcel's 2020 merger costs). Say so in the kit README. [HXL]
 - **Check also:** foreign row numbers and switch-cell addresses in comments, the wrong currency symbol on non-USD models, and modelling-note dates that contradict the definition flags. [ONON, DHR]
 - **Check tolerances** are set by period when the issuer changes rounding units, and stated in the label. [STE, TMO, CSGP, ONON, DHR]
 - **Private-company implied CF:** related-party balances are financing; explain the sign of implied capex; leave first-year ratios n/a when there is no opening BS. [R&Y]

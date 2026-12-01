@@ -1,6 +1,6 @@
 # Model lessons: per-model nuances
 
-This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 33 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
+This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 34 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
 
 **How to use it:** before you build, find the two or three models most like the new company in the finder below and read their entries in full. Each entry links its lessons to playbook phases through the tags [sources] [extraction] [basis] [build] [bridges] [calibration] [BS/CF] [valuation] [QA] [tooling].
 
@@ -12,7 +12,7 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
 
 | Situation | Read |
 |---|---|
-| Multi-segment US GAAP industrial with organic / acquisition / FX growth | DHR, TMO, STE, LECO, ESAB, WWD, CW |
+| Multi-segment US GAAP industrial with organic / acquisition / FX growth | DHR, TMO, STE, LECO, ESAB, WWD, CW, HXL |
 | Single reportable segment (build by end market or revenue stream) | KRMN, LOAR, RBA, UBER |
 | Volume × price unit economics | MLM, VMC (tons × ASP), ODFL, SAIA (tons × rev/cwt), XPO, CHRW (shipments × AGP), RBA (GTV × take rate), UBER (gross bookings × take rate) |
 | Backlog, book-to-bill and government contracts | BWXT, HII, CW, WAB |
@@ -20,7 +20,8 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
 | Large pending or just-closed deal | DHR (Masimo, StatLab), CTAS (UniFirst), CHRW (RXO pro forma tab), MLM (LNA), CSGP (Zonda), UBER (Delivery Hero), ESAB (Eddyfi), TMO |
 | Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM |
 | Adjusted-measure definition changed over time | TDY, LOAR, RBA, MLM, VMC, CPRT, LECO |
-| Company publishes no non-GAAP measures or no guidance | ODFL, HEI, BC, RMS, DHR (EBITDA), STE (EBITDA) |
+| Market or segment re-presentation with an invariant aggregate | RBA, HXL, TFII |
+| Company publishes no non-GAAP measures or no guidance | ODFL, HEI, BC, RMS, DHR (EBITDA), STE (EBITDA), HXL (EBITDA) |
 | Operating-ratio guidance (trucking / LTL) | SAIA, ODFL, XPO, TFII |
 | IFRS, non-USD, or not an SEC registrant | ONON (CHF, 20-F), RMS (EUR, AMF filings), BC (EUR), TFII (40-F) |
 | Half-year reporter | RMS, BC |
@@ -165,6 +166,22 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
   - [calibration] For EPS guidance, back-solve the required adjusted EBIT through tax and interest, then solve the margin Δ.
   - [valuation] When FY end ≈ valuation date, roll the DCF: that FY is the base year and net debt is taken at its end.
   - [BS/CF] Add a revolver-headroom memo row so the minimum-cash plug can't silently exceed the commitment.
+
+### HXL — Hexcel (MLM template via WWD kit; US GAAP / USD m / calendar FY)
+- **Coverage & basis:** FY2006–12 annual, Q1/13–Q3/26 quarterly, Q4/26E, 2027E–30E; template columns unchanged (no re-basing). As originally reported, each period from its own release (CIK 717605). FY2006 is the exception: it is the prior-year column of the Q4-2007 release (continuing operations after the 2007 divestitures, two-segment structure), because the Q4-2006 release still carried the sold businesses and three segments. No splits.
+- **Operating build:** Composite Materials and Engineered Products × market, from the 8-K Ex. 99.2 "Net Sales by Segment and Market" matrix furnished with every release. Markets were re-presented in Q1/25 (Space & Defense + Industrial → Defense, Space & Other; Commercial Aerospace unchanged), so the model line is the sum that the change leaves invariant, with the old split as legacy memo rows and a Σ check. Adjusted segment operating income = segment operating income + the segment's other operating expense; margins on external sales (Hexcel's own % is on total sales incl. intersegment). Table A constant-currency growth and FX effect are memo rows.
+- **Bridges & definitions:** adjusted operating income = GAAP − "other operating expense" (one line; company wording per period in cell comments). Net-income items are published after tax only, so non-operating items, tax effect and discrete tax are one derived line (published adjusted NI − NI − pre-tax operating items). Hexcel's "Adjusted EBITDA" (adds back stock compensation) was published only FY2011–Q3/17: it is rebuilt and checked in memo rows, while the model EBITDA (no SBC add-back) is labelled a model definition. Releases with no items have no reconciliation table (Q1/13, Q1/14, Q1/19): adjusted = GAAP, flagged; FY2017–Q3/19 adjusted OI comes from the release summary table.
+- **Data quirks & corrections:** the HTML-to-text step silently truncated eight releases after the first table row (logo `<img>` tag; fixed in `h2t.py`), and one release had labels wrapped across lines inside cells. The Q3-26 Ex. 99.2 repeats Q2-25 figures under "Third Quarter 2025" (not used). XBRL dividends-per-share facts are unusable (sparse, one mis-scaled), so DPS = dividends paid ÷ basic shares, labelled computed. FY2006–08 discontinued-operations cash flows sit in a labelled FX line.
+- **Calibration & scenarios:** Q4/26E only. Sales Δ solved to FY26 sales guidance ($2.025–2.125bn); margin Δ solved to adjusted EPS ($2.30–2.40) on 9M-2026 margins rather than the prior-year quarter, because Q4/25 segment / corporate splits were distorted by year-end items. Corporate = average of Q1–Q3. FCF (> $195m) and capex (< $100m) are one-sided guides, kept as information rows. No tax guidance: 20% is a flagged assumption.
+- **Balance sheet, cash & capital:** notes due 2031 / 2035, $750m facility to a $75m minimum cash with a headroom memo. Buybacks plug to a leverage target 2027E+; the 1.5–2.0x range is not in the filings and is marked unverified. No Q4/26 buybacks in Base (management prioritised debt repayment after the $350m ASR).
+- **Valuation:** $80 user price. DCF shows 2026E but excludes it (flag row) because net debt is at YE2026E. NOPAT on full-cost adjusted operating income less adjusting items. Market inputs marked unverified.
+- **Reusable lessons:**
+  - [tooling] Verify every converted release still contains its statement headings: an `<img>` tag can make lxml drop the rest of the document without an error.
+  - [sources] Look for a second exhibit (Ex. 99.2) with a segment × market matrix; it gives a build the main release's tables cannot.
+  - [basis] When the first annual column pre-dates a divestiture, take it from the next year's comparative so segments and continuing operations are consistent, and comment the cells.
+  - [calibration] If the prior-year quarter's segment / corporate split is distorted, seed remaining-quarter margins from the YTD run-rate, not prior-year quarter + drift.
+  - [calibration] One-sided guidance ("greater than", "less than") is an information row with a model-minus-bound line, never a solve target.
+  - [QA] `residue_scan.py`: allow `Model!CF2` only when the build really keeps the template columns, and don't add a kit-source name as an extra token when it is part of the new company's own history (Woodward merger).
 
 ### HII — Huntington Ingalls Industries (DSV template, US GAAP as reported / USD millions / FY Dec)
 - **Coverage & basis:** 2015–1H26 from 10-K/10-Q XBRL and 8-K Ex. 99.1 (CIK 0001501585). FY2015–16 are as originally reported; FY2017+ are as recast for ASU 2017-07 in the 2018 10-K (non-service pension moved below OI). Technical Solutions was formed Dec-2016 (renamed Mission Technologies 2022). Q1–Q3/15 stay on the original "Other" basis; Q4/15 and FY2015 are recast. Q4 = FY − 9M. Restricted cash is included from FY2019. Unbilled receivables are separate from FY2017 (ASC 606).
