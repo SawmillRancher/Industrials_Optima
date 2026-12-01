@@ -1,6 +1,6 @@
 # Model lessons: per-model nuances
 
-This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 33 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
+This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 34 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
 
 **How to use it:** before you build, find the two or three models most like the new company in the finder below and read their entries in full. Each entry links its lessons to playbook phases through the tags [sources] [extraction] [basis] [build] [bridges] [calibration] [BS/CF] [valuation] [QA] [tooling].
 
@@ -12,14 +12,16 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
 
 | Situation | Read |
 |---|---|
-| Multi-segment US GAAP industrial with organic / acquisition / FX growth | DHR, TMO, STE, LECO, ESAB, WWD, CW |
+| Multi-segment US GAAP industrial with organic / acquisition / FX growth | DHR, TMO, STE, LECO, ESAB, WWD, CW, FLS |
 | Single reportable segment (build by end market or revenue stream) | KRMN, LOAR, RBA, UBER |
 | Volume × price unit economics | MLM, VMC (tons × ASP), ODFL, SAIA (tons × rev/cwt), XPO, CHRW (shipments × AGP), RBA (GTV × take rate), UBER (gross bookings × take rate) |
-| Backlog, book-to-bill and government contracts | BWXT, HII, CW, WAB |
+| Backlog, book-to-bill and government contracts | BWXT, HII, CW, WAB, FLS (bookings / backlog, original equipment vs aftermarket) |
 | Serial acquirer (M&A lever, acquired vs organic) | HEI, LOAR, TDY, WCN, CSGP |
 | Large pending or just-closed deal | DHR (Masimo, StatLab), CTAS (UniFirst), CHRW (RXO pro forma tab), MLM (LNA), CSGP (Zonda), UBER (Delivery Hero), ESAB (Eddyfi), TMO |
 | Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM |
-| Adjusted-measure definition changed over time | TDY, LOAR, RBA, MLM, VMC, CPRT, LECO |
+| Prior-period revisions / restatements (10-K/A), revised-basis periods | FLS, LECO, CW |
+| Earnings releases not furnished on Form 8-K for part of the history | FLS, HEI, ODFL |
+| Adjusted-measure definition changed over time | TDY, LOAR, RBA, MLM, VMC, CPRT, LECO, FLS |
 | Company publishes no non-GAAP measures or no guidance | ODFL, HEI, BC, RMS, DHR (EBITDA), STE (EBITDA) |
 | Operating-ratio guidance (trucking / LTL) | SAIA, ODFL, XPO, TFII |
 | IFRS, non-USD, or not an SEC registrant | ONON (CHF, 20-F), RMS (EUR, AMF filings), BC (EUR), TFII (40-F) |
@@ -299,6 +301,26 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
   - [bridges] Where the company headline excludes a geography ("core"), carry the excluded slice as its own rows through every bridge.
   - [BS/CF] Size year-end working capital and leverage EBITDA on a pro forma full-year basis in the deal year.
   - [valuation] Treat legacy liabilities (asbestos net of insurance) as debt-like in the EV bridge.
+
+## Flow control & industrial machinery
+
+### FLS — Flowserve Corporation (MLM template via WWD kit; US GAAP / USD m / Dec FY)
+- **Coverage & basis:** FY2006–12 annual, Q1/13–Q3/26 quarterly, Q4/26E, 2027E–30E (CIK 30625; template columns unchanged). As originally reported, taken from the earliest-filed XBRL fact per period (FY2006–08 from the FY2008 10-K text). Three periods are on a revised basis: 2016 and Q1-2017 (Forms 10-K/A and 10-Q/A of 11-Aug-2017) and 2020 (revised in Q3-2020 and again in 2021), because the published adjusted measures for those periods reconcile from the revised figures. The other basis is kept in memo rows. 3-for-1 split in Jun-2013.
+- **Operating build:** two segments × original equipment / aftermarket (revenue note, 2019+), × adjusted segment margin, + adjusted Eliminations and All Other. Pump segments before 2019 are summed as reported (EPD + IPD; FPD + FSD), with inter-segment sales eliminated in the Group block and the legacy segments as memo. Bookings and backlog are outputs (book-to-bill; backlog roll-forward with a derived adjustments line). Quarterly bookings do not sum to the year (cancellations within the year-to-date period are removed).
+- **Bridges & definitions:** Flowserve furnished no quarterly releases on Form 8-K from Q2-2008 to Q1-2017, nor for Q3-2017 and Q1-2018. Adjusted operating income and EPS therefore start in 2016 (from the Q2-2017 and Q4-2017 release comparatives); 2006–15 adjusted = GAAP, flagged; Q3-2017 and Q1-2018 come from the next year's comparatives, with a basis-difference row for the ASU 2017-07 recast. Two release layouts are parsed (columns "As Reported / Realignment / Other / As Adjusted" to Q1-2023; item rows from Q2-2023). Acquired-intangible amortization and step-up are excluded from Q4-2024 (MOGAS and later deals). EBITDA is a model definition. The tax effect is derived from published adjusted net earnings; items below operating income (below-the-line FX, the $266m Chart termination fee) have their own row.
+- **Data quirks & corrections:** the XBRL `Revenues` tag is filed as 0 next to the real revenue tag; the ASC 606 revenue tag's earliest FY2016 fact is a restated one, so the earliest fact is chosen across all alternative tags. A cash-flow line missing in Q1 must count as nil when Q2 = H1 − Q1 (otherwise the $518m of 2026 acquisitions fell into "other investing"). FY2009 beginning cash includes $0.264m of reclassified restricted cash. Revised 2016 cash-flow comparatives carry Q1 / Q2 cash $2.9m below the first-reported balance sheets.
+- **Deals & special blocks:** Trillium Valves ($492.7m, closed 30-Jun-2026) is inside guidance, so it runs through FCD growth: Q3/26 y/y already includes it and an acquisition-contribution row adds the first half of 2027 (+8 pp, from the disclosed $62.3m Q3 sales). The preliminary PPA is in the schedules. MOGAS, Greenray, FAMCO, PMV, the terminated Chart merger and the asbestos divestiture are documented in `manual_items.json`.
+- **Calibration & scenarios:** Q4/26E only. Sales Δ on the Q3/26 y/y growth of four lines solves FY26 total sales growth (+2% to +3%). Margin Δ solves adjusted EPS ($4.10–4.20) through NCI, tax, net interest and other income. The implied Q4 is strong (+12% y/y), which the model shows rather than softens. Guided net interest sets the Q4 interest point estimate. Base margins stop short of the company's ~20% 2030 target (memo row).
+- **Balance sheet, cash & capital:** senior notes 2030 / 2032 / 2036, $450m term loan, $1.0bn revolver to a $600m minimum cash with a headroom memo. Buybacks plug to 1.5x / 1.25x / 1.0x net debt / adjusted EBITDA from 2027E. Contract assets and liabilities are separate working-capital drivers from 2018. Noncontrolling interests roll with a 50% distribution assumption.
+- **Valuation:** $81.00, provided by the user. NOPAT on adjusted operating income less realignment and acquisition cash costs, depreciation-only add-back. A DCF flag excludes the 2026E unlevered FCF because net debt is taken at year-end 2026E; the UFCF CAGR cells then start in 2027E.
+- **Reusable lessons:**
+  - [sources] Confirm that a release exists on Form 8-K for every quarter before planning the bridges. Where releases were not furnished, statements come from the 10-Q / XBRL and adjusted measures only from later comparatives.
+  - [basis] When the first published adjusted figures start from revised GAAP numbers, put those periods on the revised basis and keep the first-reported figures as memo. Select the basis with a filing-date window on the XBRL facts, and check whether a period was revised more than once.
+  - [extraction] Choose the earliest-filed fact across all alternative tags, skip zero-valued duplicates, and treat a missing year-to-date line as nil when de-cumulating quarters.
+  - [bridges] Parse non-GAAP tables by layout and take the first publication; map the company's item labels to a few categories and keep the wording in cell comments.
+  - [valuation] If the current-year UFCF is excluded by a flag, re-anchor the UFCF CAGR cells on the first included year.
+  - [QA] A model that keeps the template's columns legitimately has its switch in `Model!CF2`; pass `--allow 'Model!CF2'` to the residue scan and say so in the README.
+  - [tooling] Strip "/" from form names (10-K/A) when building download file names.
 
 ## Transportation & logistics
 
