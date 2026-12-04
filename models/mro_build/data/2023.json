@@ -1,0 +1,516 @@
+{
+ "period": "2023",
+ "period_end": "2023-12-31",
+ "months": 12,
+ "sources": {
+  "results": "https://data.fca.org.uk/artefacts/NSM/RNS/5095199.html",
+  "other": "https://data.fca.org.uk/artefacts/NSM/Portal/NI-000093406/NI-000093406.pdf"
+ },
+ "basis": "as originally reported",
+ "is": {
+  "rev": 3350,
+  "cos": 2696,
+  "gp": 654,
+  "opex": 597,
+  "op": 57,
+  "fin_cost": 79,
+  "fin_inc": 14,
+  "pbt": -8,
+  "tax": -9,
+  "pat_cont": 1,
+  "disc": -1020,
+  "pat": -1019,
+  "nci": 0,
+  "pat_parent": -1019,
+  "eps_b": 0.1,
+  "eps_d": 0.1,
+  "eps_b_total": -75.5,
+  "sh_b": 1349,
+  "sh_d": 1405,
+  "sh_d_adj": 1405,
+  "adj_op": 390,
+  "adj_pbt": 331,
+  "adj_pat": 263,
+  "adj_eps_b": 19.5,
+  "adj_eps_d": 18.7,
+  "dps_interim": 1.5,
+  "dps_final": 3.5,
+  "per_share_basis": "post_consolidation"
+ },
+ "seg": {
+  "engines": {
+   "rev": 1193,
+   "adj_op": 310,
+   "op": 147,
+   "capex": 55,
+   "dep_owned": 43,
+   "dep_leased": 7,
+   "assets": 3957,
+   "liabilities": 1396
+  },
+  "airframes": {
+   "name": "Structures",
+   "rev": 2157,
+   "adj_op": 110,
+   "op": -130,
+   "capex": 63,
+   "dep_owned": 74,
+   "dep_leased": 17,
+   "assets": 2388,
+   "liabilities": 1099
+  },
+  "corporate": {
+   "adj_op": -30,
+   "op": 40
+  },
+  "rev_point_in_time": 2388,
+  "rev_over_time": 962,
+  "geo_rev": {
+   "uk": 579,
+   "rest_of_europe": 540,
+   "north_america": 2138,
+   "other": 93
+  },
+  "kpis": {
+   "engines_oe_growth": "OE revenue grew 3%, constrained by ongoing industry supply chain issues",
+   "engines_aftermarket_growth": "Aftermarket revenue was up 34%, led by 40% growth in the civil engines aftermarket",
+   "variable_consideration": 173,
+   "civil_pct": null,
+   "defence_pct": null,
+   "other": {
+    "engines_rev_point_in_time": 931,
+    "engines_rev_over_time": 262,
+    "structures_rev_point_in_time": 1457,
+    "structures_rev_over_time": 700,
+    "rrsp_revenue": 680,
+    "rrsp_rev_point_in_time": 629,
+    "rrsp_rev_over_time": 51,
+    "engines_adj_ebitda": 360,
+    "structures_adj_ebitda": 201,
+    "engines_rev_growth": "16% (constant currency)",
+    "structures_rev_growth": "18% like-for-like (12% including businesses being exited); Civil growth 28%, Defence flat",
+    "engines_repair_growth": "23%"
+   }
+  },
+  "seg_note": "Two segments, Engines and Structures, plus a corporate cost centre; new split of the former Aerospace segment introduced in 2023 (2022 re-presented). Corporate segment total assets 584, total liabilities 867."
+ },
+ "adj": {
+  "items": [
+   [
+    "Amortisation of intangible assets acquired in business combinations",
+    260
+   ],
+   [
+    "Restructuring costs",
+    149
+   ],
+   [
+    "Melrose equity-settled compensation scheme charges",
+    38
+   ],
+   [
+    "Acquisition and disposal related gains and losses",
+    3
+   ],
+   [
+    "Movement in derivatives and associated financial assets and liabilities",
+    -114
+   ],
+   [
+    "Net release and changes in discount rates of fair value items",
+    -3
+   ]
+  ],
+  "total_op": 333,
+  "fin_items": [
+   [
+    "Finance costs on demerger settled net debt",
+    17
+   ],
+   [
+    "Accelerated unamortised debt issue costs",
+    2
+   ],
+   [
+    "Bond redemption gains",
+    -13
+   ],
+   [
+    "Fair value changes on cross-currency swaps",
+    0
+   ]
+  ],
+  "total_pbt": 339,
+  "tax_items": [
+   [
+    "Tax effect of adjustments to loss before tax",
+    -77
+   ],
+   [
+    "Tax effect of significant restructuring",
+    0
+   ]
+  ],
+  "total_pat": 262,
+  "cash_note": "Restructuring spend in the year was GBP125 million (2022: GBP53 million). Cash-flow note 11: restructuring costs paid and movements in provisions (160); acquisition and disposal costs (65). GBP37 million is included in restructuring provisions at 31 December 2023 to be settled in cash over the next two years. Demerger related costs paid GBP62 million; pension buy-in GBP45 million; GBP17 million finance costs on demerger settled net debt (in interest paid)."
+ },
+ "ngaap": {
+  "adj_ebitda": null,
+  "adj_ebitda_covenant": 515,
+  "da": 142,
+  "fcf": -12,
+  "fcf_pre_int_tax": 70,
+  "fcf_table": [
+   [
+    "Adjusted operating profit",
+    390
+   ],
+   [
+    "Depreciation and amortisation",
+    142
+   ],
+   [
+    "Lease obligation payments",
+    -32
+   ],
+   [
+    "Positive non-cash impact from loss-making contracts",
+    -23
+   ],
+   [
+    "Inventory",
+    -10
+   ],
+   [
+    "Receivables and payables",
+    -136
+   ],
+   [
+    "Adjusted operating cash flow (pre-capex)",
+    331
+   ],
+   [
+    "Net capital expenditure",
+    -102
+   ],
+   [
+    "Defined benefit pension contributions - ongoing",
+    -22
+   ],
+   [
+    "Restructuring",
+    -125
+   ],
+   [
+    "Net other",
+    -12
+   ],
+   [
+    "Free cash flow pre-interest and tax",
+    70
+   ],
+   [
+    "Net interest and net tax paid",
+    -82
+   ],
+   [
+    "Free cash flow",
+    -12
+   ],
+   [
+    "Adjusted free cash flow",
+    113
+   ]
+  ],
+  "fcf_recon": [
+   [
+    "Net decrease in cash and cash equivalents (net of bank overdrafts)",
+    -216
+   ],
+   [
+    "Repayment of borrowings",
+    1371
+   ],
+   [
+    "Drawings on borrowing facilities",
+    -628
+   ],
+   [
+    "Costs of raising debt finance",
+    11
+   ],
+   [
+    "Dividends paid to owners of the parent",
+    81
+   ],
+   [
+    "Purchase of own shares, including associated costs",
+    93
+   ],
+   [
+    "Disposal of businesses, net of cash disposed",
+    320
+   ],
+   [
+    "Settlement receipt from loans held with demerged entities",
+    -1205
+   ],
+   [
+    "Equity accounted investments additions",
+    0
+   ],
+   [
+    "Disposal of equity accounted investments",
+    -3
+   ],
+   [
+    "Acquisition of subsidiaries, net of cash acquired",
+    0
+   ],
+   [
+    "Cash flows from/(used in) discontinued operations",
+    37
+   ],
+   [
+    "Acquisition and disposal costs",
+    65
+   ],
+   [
+    "Settlement of derivatives used in net investment hedging",
+    0
+   ],
+   [
+    "Finance costs on demerger settled net debt",
+    17
+   ],
+   [
+    "GKN UK pension plan buy-in",
+    45
+   ],
+   [
+    "Free cash flow",
+    -12
+   ]
+  ],
+  "net_debt": 572,
+  "net_debt_covenant": 584,
+  "leverage": 1.1,
+  "interest_cover": null,
+  "net_debt_bridge": [
+   [
+    "Opening net debt",
+    -1139
+   ],
+   [
+    "Net cash outflow from Dowlais businesses to date of demerger",
+    -54
+   ],
+   [
+    "Reduction in net debt following the demerger of Dowlais",
+    885
+   ],
+   [
+    "2022 second interim dividend paid to shareholders",
+    -61
+   ],
+   [
+    "Demerger related costs and pension buy-in",
+    -118
+   ],
+   [
+    "Proforma opening net debt",
+    -487
+   ],
+   [
+    "Free cash flow of the continuing Group",
+    -12
+   ],
+   [
+    "2023 interim dividend paid to shareholders",
+    -20
+   ],
+   [
+    "Buyback of own shares",
+    -93
+   ],
+   [
+    "FX and other non-cash movements",
+    40
+   ],
+   [
+    "Net debt at 31 December 2023 at closing exchange rates",
+    -572
+   ]
+  ]
+ },
+ "cf": {
+  "adj_op": 390,
+  "dep_ppe": 100,
+  "amort_sw": 42,
+  "restr_prov": -160,
+  "pension": -67,
+  "inv": -10,
+  "rec": -140,
+  "pay": 4,
+  "tax_paid": -17,
+  "int_loans": -79,
+  "int_lease": -5,
+  "other_op_lines": [
+   [
+    "Acquisition and disposal costs",
+    -65
+   ]
+  ],
+  "cfo_cont": -7,
+  "cfo_disc": 36,
+  "cfo": 29,
+  "capex_ppe": -95,
+  "ppe_proceeds": 4,
+  "sw_dev": -11,
+  "acq": 0,
+  "disp_bus": -320,
+  "interest_received": 2,
+  "other_inv_lines": [
+   [
+    "Settlement receipt from loans held with demerged entities",
+    1205
+   ],
+   [
+    "Disposal of equity accounted investments",
+    3
+   ],
+   [
+    "Settlement of derivatives used in net investment hedging",
+    0
+   ],
+   [
+    "Equity accounted investment additions",
+    0
+   ]
+  ],
+  "cfi_cont": 788,
+  "cfi_disc": -67,
+  "cfi": 721,
+  "repay": -1371,
+  "draw": 628,
+  "debt_costs": -11,
+  "lease_principal": -32,
+  "own_shares": -93,
+  "dividends": -81,
+  "other_fin_lines": [],
+  "cff_cont": -960,
+  "cff_disc": -6,
+  "cff": -966,
+  "net_change": -216,
+  "beg": 292,
+  "fx": -19,
+  "end": 57
+ },
+ "bs": {
+  "gw_int": 3351,
+  "ppe": 777,
+  "investments": 114,
+  "eai": 7,
+  "dta": 527,
+  "deriv_a_nc": 46,
+  "other_rec_nc": 789,
+  "pension_surplus": 0,
+  "tnca": 5611,
+  "inv": 510,
+  "rec": 713,
+  "deriv_a_c": 13,
+  "tax_a": 6,
+  "cash": 58,
+  "hfs_a": 18,
+  "tca": 1318,
+  "ta": 6929,
+  "pay": 1179,
+  "debt_c": 54,
+  "lease_c": 40,
+  "deriv_l_c": 42,
+  "tax_l": 20,
+  "prov_c": 188,
+  "hfs_l": 10,
+  "tcl": 1533,
+  "other_pay_nc": 358,
+  "debt_nc": 576,
+  "lease_nc": 152,
+  "deriv_l_nc": 64,
+  "dtl": 482,
+  "pension_l": 99,
+  "prov_nc": 98,
+  "tncl": 1829,
+  "tl": 3362,
+  "net_assets": 3567,
+  "share_capital": 309,
+  "share_premium": 3271,
+  "merger_reserve": 109,
+  "capital_redemption": 753,
+  "other_reserves": -2330,
+  "translation_hedging": 273,
+  "retained": 1182,
+  "eq_parent": 3567,
+  "nci": 0,
+  "teq": 3567,
+  "scope": "continuing group"
+ },
+ "x": {
+  "overdraft": 1,
+  "unbilled": 595,
+  "unbilled_increase": 173,
+  "factoring": 268,
+  "shares_out": 1332.7,
+  "treasury": 18.8,
+  "buyback_shares": 18.8,
+  "buyback_cost": 93,
+  "buyback_avg_px": 494,
+  "gtf_pmi": null,
+  "restructuring_cash": 125,
+  "fx_usd_avg": 1.24,
+  "fx_eur_avg": 1.15,
+  "fx_usd_close": 1.28,
+  "fx_eur_close": 1.15,
+  "facilities": "The new facilities consist of a multi-currency term loan denominated US$300 million and EUR100 million, and a US$250 million revolving credit facility, both of which mature in April 2026. In addition, the Group also entered into multi-currency revolving credit facilities totalling US$690 million, GBP300 million and EUR300 million that initially mature in April 2026, but with the potential to be extended for two additional one-year periods at the Company's option. At 31 December 2023, the term loan was fully drawn and there were drawings of US$298 million, GBP1 million and EUR22 million on the revolving credit facilities. Applying the exchange rates at 31 December 2023, the headroom equated to GBP1,043 million. Margin at 31 Dec 2023: Term Loan 1.30% (range 0.9% - 2.2%); Revolving Credit Facilities 1.30% - 1.55% (range 0.9% - 2.4%). Capital market borrowings: GBP10 million of the original GBP300 million bond due May 2032, coupon 4.625%. Covenants: net debt to adjusted EBITDA 3.5x; interest cover 4.0x (first test 30 June 2024). The Group's cost of drawn debt for the next 12 months is currently expected to be approximately 5.4%.",
+  "hedged_rates": "The policy of the Board is to fix approximately 70% of the interest rate exposure on the Group's committed bank borrowings to align with the maturity of its debt facilities. The maximum weighted average rates, excluding the bank margin, the Group will pay on the fixed portions of its US Dollar and Euro bank debt are 3.6% and 3.0% respectively.",
+  "guidance": "Upgraded guidance for 2024 full year (assuming US$ = 1.25 average exchange rate for the year): Revenue between GBP3.6 billion and GBP3.75 billion, growth tempered by ongoing sector-wide supply chain issues. Aerospace adjusted operating profit (pre-PLC costs) between GBP550 million and GBP570 million, 6% above our prior guidance at the midpoint. Aerospace adjusted EBITDA of between GBP710 million and GBP730 million. Central costs at GBP30 million, up GBP5 million to reflect a non-cash LTIP charge. As expected, cash generation limited by ongoing restructuring in 2024 and previously announced GTF issues; increasing free cash flow is expected in 2025 and beyond, driven by RRSPs. Guidance table 2024 (targets) | 2025 (targets): Revenue Engines GBP1.45bn - 1.50bn | 1.8bn; Structures GBP2.15bn - 2.25bn | 2.2bn; Aerospace GBP3.60bn - 3.75bn | 4.0bn. Adjusted operating profit (pre-PLC costs): Engines GBP410m - 420m | 500m; Structures GBP140m - 150m | 200m; Aerospace GBP550m - 570m | 700m; margin >15% | 17%-18%. Adjusted EBITDA (pre-PLC costs): Engines GBP480m - 490m | 580m; Structures GBP230m - 240m | 290m; Aerospace GBP710m - 730m | 870m. PLC costs c.GBP30m | c.GBP30m. Engines: target 2025 adjusted operating margin of 28% to be achieved one year early (2024). Structures: reported revenue likely to be flat versus prior year. Ongoing defined benefit pension contributions expected to be a similar amount (GBP22 million) in 2024. GBP500 million buyback programme anticipated to complete by end of September 2024."
+ },
+ "py": {
+  "restated": true,
+  "note": "2022 column labelled 'Restated': restated for discontinued operations (Dowlais demerger, 20-Apr-2023), the re-presentation of Engines / Structures segments and the one-for-three share consolidation. Net debt (1,139), total assets (13,987) and total equity (7,168) at 31-Dec-2022 are NOT restated (group including Dowlais). py.cfo is total net cash from operating activities (204); continuing only was (39).",
+  "rev": 2954,
+  "op": -270,
+  "adj_op": 147,
+  "pbt": -328,
+  "pat_cont": -229,
+  "adj_pat": 58,
+  "adj_eps_d": 4.1,
+  "eng_rev": 1035,
+  "eng_adj_op": 162,
+  "air_rev": 1919,
+  "air_adj_op": 24,
+  "corp_adj_op": -39,
+  "cfo": 204,
+  "fcf": -88,
+  "net_debt": 1139,
+  "ta": 13987,
+  "teq": 7168
+ },
+ "notes": [
+  "Source: FY2023 Final Results (RNS 9079F, 7-Mar-2024), current-year columns. Income statement, cash flow statement and balance sheet rows are flattened multi-line cells; labels and values were counted one-to-one and every subtotal re-added (all agree).",
+  "is.tax -9 = tax credit of 9. is.nci 0 (shown as '-'). sh_b / sh_d from note 7 (1,349 + 56 = 1,405); adjusted diluted EPS uses the same 1,405 (FD review).",
+  "Segment results from note 3 (b) segment operating profit, (c) assets / liabilities, (d) capex and depreciation. dep_owned 'including computer software and development costs' per note footnote (Engines 43 + Structures 74 + Corporate 0 = 117); dep_leased Engines 7, Structures 17, Corporate 1 (= 25). Capex excludes lease additions (continuing 118).",
+  "adj.items from note 4a; fin_items note 4b; tax_items note 4c. The finance review shows the same total with a different split (Equity-settled 38, Currency movements in derivatives (114), Other nil).",
+  "ngaap.adj_ebitda null: the document presents no group 'adjusted EBITDA' subtotal other than the covenant measure (515 = 390 + 142 - 37 imputed lease charge - 0 NCI + 20 other covenant adjustments). Divisional adjusted EBITDA as presented: Engines 360, Structures 201 (in seg.kpis.other). ngaap.da 142 is the line 'Depreciation of property, plant and equipment and amortisation of computer software and development costs' (= 100 + 42 in note 11).",
+  "ngaap.fcf_table from the Finance Director's review 'analysis of free cash flow'; fcf_recon from the glossary (starts at net change in cash (216), ends at free cash flow (12)); the final ['Free cash flow', -12] row is the total, not an addend. Sub-header rows (Debt related / Equity related / Acquisition and disposal related) dropped.",
+  "ngaap.net_debt_bridge from the Finance Director's review; 'Proforma opening net debt' (487) is a subtotal. Note 11 net debt movement: opening (1,139), cash flow (293), acquisitions and disposals 820, other non-cash 16, FX 24, closing (572).",
+  "Interest cover covenant not tested at 31-Dec-2023 (first test 30-Jun-2024): null.",
+  "cf.pension (67) includes 45 for the purchase of a buy-in policy for GKN Group Pension Scheme Number 4; cf.int_loans (79) includes 17 of finance costs on net debt allocated to demerged businesses.",
+  "bs check: debt_c 54 + debt_nc 576 - cash 58 = 572 = net debt. cash 58 - overdraft 1 = 57 = cf.end.",
+  "x.unbilled 595, x.unbilled_increase 173 and RRSP revenue 680 are from the Annual Report 2023 (notes 3 and 4; not in the Final Results announcement). The contract-asset roll-forward (AR note 17) shows unbilled work done additions 193, utilised (20), FX (28): 450 -> 595. kpis.variable_consideration 173 = same figure (auditor's report wording).",
+  "x.shares_out 1,332.7 = 1,332,713,481 'Number of issued ordinary shares on 31 December 2023 (excluding treasury shares)' (Annual Report 2023, remuneration report); FD review: 'the number of ordinary shares in issue has reduced by 1.3%, from 1,351 million to 1,333 million at 31 December 2023'. Issued share capital 1,351,475,321 including treasury. x.treasury / buyback_shares 18.8 = 18,761,840 shares rounded to one decimal (FD review says '18 million'); cost 93 inclusive of costs of 1; average price 494 pence.",
+  "x.factoring 268 = trade receivables subject to non-recourse factoring and customer supply chain finance (31-Dec-2022: 325). Supplier finance programme drawings 86 (2022: 200).",
+  "x.gtf_pmi null: no GTF powder-metal payment in 2023 is stated; document says total cash cost of around GBP200 million over the next few years (AR: next three to four years).",
+  "Provisions (note 9) at 31-Dec-2023: loss-making contracts 58, property 23, environmental and litigation 54, warranty 27, restructuring 59, other 65 = 286. Net retirement benefit deficit 99. Final dividend 3.5p expected to total GBP46 million.",
+  "Self-checks: all pass."
+ ]
+}

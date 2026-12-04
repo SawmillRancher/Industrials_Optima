@@ -1,0 +1,55 @@
+{
+ "2019": {
+  "aero_rev": 3852,
+  "aero_rev_basis": "adjusted",
+  "aero_rev_statutory": 3836,
+  "aero_adj_op": 409,
+  "group_rev": 11592,
+  "group_rev_statutory": 10967,
+  "group_adj_op": 1102,
+  "source": "https://data.fca.org.uk/artefacts/NSM/data-migration/LSE20200305070005_3515887.html",
+  "note": "Note 3a 'Adjusted revenue' (Aerospace / Total columns; = statutory 'Revenue' + 'Equity accounted investments'); note 3b 'Adjusted operating profit/(loss)' (Aerospace / Total columns, Total after Corporate). Continuing operations, current-year column. Segments: Aerospace, Automotive, Powder Metallurgy, Nortek Air Management, Other Industrial, Corporate (52)."
+ },
+ "2020": {
+  "aero_rev": 2804,
+  "aero_rev_basis": "adjusted",
+  "aero_rev_statutory": 2798,
+  "aero_adj_op": 14,
+  "group_rev": 9361,
+  "group_rev_statutory": 8770,
+  "group_adj_op": 340,
+  "source": "https://data.fca.org.uk/artefacts/NSM/RNS/3899340.html",
+  "note": "Note 3a 'Adjusted revenue' (Aerospace / Total columns; = statutory 'Revenue' + 'Equity accounted investments'); note 3b 'Adjusted operating profit/(loss)' (Aerospace / Total columns, Total after Corporate). Continuing operations, current-year column. Flattened cell 'Adjusted revenue Equity accounted investments | 2,804 (6) | ... | 9,361 (591)' read in label order. Group includes Nortek Air Management (as originally reported)."
+ },
+ "2021": {
+  "aero_rev": 2543,
+  "aero_rev_basis": "adjusted",
+  "aero_rev_statutory": 2538,
+  "aero_adj_op": 112,
+  "group_rev": 7496,
+  "group_rev_statutory": 6883,
+  "group_adj_op": 375,
+  "source": "https://data.fca.org.uk/artefacts/NSM/RNS/4289898.html",
+  "note": "Note 3a 'Adjusted revenue' (Aerospace / Total columns; = statutory 'Revenue' + 'Equity accounted investments'); note 3b 'Adjusted operating profit/(loss)' (Aerospace / Total columns, Total after Corporate). Continuing operations, current-year column. Flattened cell 'Adjusted revenue Equity accounted investments | 2,543 (5) | ... | 7,496 (613)'. Nortek Air Management is discontinued (sold 2021); segments: Aerospace, Automotive, Powder Metallurgy, Other Industrial, Corporate (51)."
+ },
+ "2020_as_restated_in_2021": {
+  "aero_rev": 2804,
+  "aero_rev_basis": "adjusted",
+  "aero_rev_statutory": 2798,
+  "aero_adj_op": 14,
+  "group_rev": 7723,
+  "group_rev_statutory": 7132,
+  "group_adj_op": 141,
+  "source": "https://data.fca.org.uk/artefacts/NSM/RNS/4289898.html",
+  "differs_from_2020_document": {
+   "aerospace": false,
+   "group": true
+  },
+  "note": "'Year ended 31 December 2020 - restated' columns of the FY2021 note 3 ('Restated for discontinued operations (note 1)'). Aerospace figures are UNCHANGED from the FY2020 document; only the group totals differ (Nortek Air Management and other disposals moved to discontinued operations). Recorded for completeness."
+ },
+ "notes": [
+  "GBP millions. aero_rev / group_rev are ADJUSTED revenue (statutory revenue plus share of equity accounted investments' revenue), the basis on which adjusted operating profit is reported; statutory figures are in *_statutory.",
+  "Checks: statutory + EAI revenue = adjusted revenue for Aerospace and group in every year (3,836+16; 2,798+6; 2,538+5; 10,967+625; 8,770+591; 6,883+613). The same Aerospace figures appear in the finance review tables ('Statutory revenue' / 'Revenue from EAIs' / 'Adjusted revenue').",
+  "FY2019 Aerospace in the FY2020 document's comparative column is also unchanged (3,852 / 3,836 / 409)."
+ ]
+}

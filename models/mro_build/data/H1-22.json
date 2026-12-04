@@ -1,0 +1,450 @@
+{
+ "period": "H1-22",
+ "period_end": "2022-06-30",
+ "months": 6,
+ "sources": {
+  "results": "https://data.fca.org.uk/artefacts/NSM/RNS/4891690.html",
+  "other": "2023 Half-year Financial Report (RNS 6370L, 7-Sep-2023), FCA NSM"
+ },
+ "basis": "restated comparatives of 2023 Half-year Financial Report (7-Sep-2023): Dowlais discontinued, Engines/Structures re-presented, 1-for-3 share consolidation applied",
+ "is": {
+  "rev": 1364,
+  "cos": 1176,
+  "gp": 188,
+  "opex": 469,
+  "op": -281,
+  "fin_cost": 33,
+  "fin_inc": 0,
+  "pbt": -314,
+  "tax": -70,
+  "pat_cont": -244,
+  "disc": -113,
+  "pat": -357,
+  "nci": 3,
+  "pat_parent": -360,
+  "eps_b": -16.8,
+  "eps_d": -16.8,
+  "eps_b_total": -24.7,
+  "sh_b": 1455,
+  "sh_d": 1455,
+  "sh_d_adj": 1455,
+  "adj_op": 45,
+  "adj_pbt": 9,
+  "adj_pat": 3,
+  "adj_eps_b": 0.2,
+  "adj_eps_d": 0.2,
+  "dps_interim": 2.475,
+  "dps_final": null,
+  "per_share_basis": "post_consolidation"
+ },
+ "seg": {
+  "engines": {
+   "rev": 484,
+   "adj_op": 77,
+   "op": 8,
+   "capex": 14,
+   "dep_owned": 22,
+   "dep_leased": 3,
+   "assets": 3951,
+   "liabilities": 956
+  },
+  "airframes": {
+   "name": "Structures",
+   "rev": 880,
+   "adj_op": -10,
+   "op": -101,
+   "capex": 13,
+   "dep_owned": 39,
+   "dep_leased": 8,
+   "assets": 2915,
+   "liabilities": 1531
+  },
+  "corporate": {
+   "adj_op": -22,
+   "op": -188
+  },
+  "rev_point_in_time": null,
+  "rev_over_time": null,
+  "geo_rev": {
+   "uk": 232,
+   "rest_of_europe": 185,
+   "north_america": 918,
+   "other": 29
+  },
+  "kpis": {
+   "engines_oe_growth": null,
+   "engines_aftermarket_growth": null,
+   "variable_consideration": null,
+   "civil_pct": null,
+   "defence_pct": null,
+   "other": null
+  },
+  "seg_note": "Engines and Structures (plus Corporate cost centre) reported for the first time in this document following the Dowlais demerger of 20-Apr-2023; 2022 comparatives re-presented. Corporate adjusted operating loss includes a divisional LTIP charge of GBP 3m. Segment assets/liabilities and capex/depreciation are the continuing-operations rows of note 3c/3d (capex includes computer software and development costs)."
+ },
+ "adj": {
+  "items": [
+   [
+    "Amortisation of intangible assets acquired in business combinations",
+    126
+   ],
+   [
+    "Restructuring costs",
+    53
+   ],
+   [
+    "Melrose equity-settled compensation scheme charges",
+    8
+   ],
+   [
+    "Movement in derivatives and associated financial assets and liabilities",
+    150
+   ],
+   [
+    "Net release and changes in discount rates of fair value items",
+    -10
+   ],
+   [
+    "Acquisition and disposal related gains",
+    -1
+   ]
+  ],
+  "total_op": 326,
+  "fin_items": [
+   [
+    "Finance costs on demerger settled net debt",
+    0
+   ],
+   [
+    "Accelerated unamortised debt issue costs",
+    0
+   ],
+   [
+    "Fair value changes on cross-currency swaps",
+    -3
+   ],
+   [
+    "Settlement of bonds",
+    0
+   ]
+  ],
+  "total_pbt": 323,
+  "tax_items": [
+   [
+    "Tax effect of adjustments to loss before tax",
+    -76
+   ],
+   [
+    "Tax effect of significant restructuring",
+    0
+   ]
+  ],
+  "total_pat": 247,
+  "cash_note": "Restructuring spend in the Period was £53 million (2022: £15 million). [H1 2022 = £15 million; acquisition and disposal costs paid £2 million per restated note 12.]"
+ },
+ "ngaap": {
+  "adj_ebitda": null,
+  "adj_ebitda_covenant": 702,
+  "da": 415,
+  "fcf": -97,
+  "fcf_pre_int_tax": -52,
+  "fcf_table": [
+   [
+    "Adjusted operating profit",
+    45
+   ],
+   [
+    "Depreciation and amortisation",
+    73
+   ],
+   [
+    "Lease obligation payments",
+    -14
+   ],
+   [
+    "Positive non-cash impact from loss-making contracts",
+    -9
+   ],
+   [
+    "Inventory",
+    -71
+   ],
+   [
+    "Receivables and payables",
+    -47
+   ],
+   [
+    "Adjusted operating cash flow (pre-capex)",
+    -23
+   ],
+   [
+    "Net capital expenditure",
+    -16
+   ],
+   [
+    "Defined benefit pension contributions - ongoing",
+    -2
+   ],
+   [
+    "Restructuring",
+    -15
+   ],
+   [
+    "Net other",
+    4
+   ],
+   [
+    "Free cash flow pre-interest and tax",
+    -52
+   ],
+   [
+    "Net interest and net tax paid",
+    -45
+   ],
+   [
+    "Free cash flow",
+    -97
+   ],
+   [
+    "Adjusted free cash flow",
+    -82
+   ]
+  ],
+  "fcf_recon": [
+   [
+    "Net decrease in cash and cash equivalents (net of bank overdrafts)",
+    -270
+   ],
+   [
+    "Repayments of borrowings",
+    0
+   ],
+   [
+    "Drawings on borrowing facilities",
+    -7
+   ],
+   [
+    "Costs of raising debt finance",
+    0
+   ],
+   [
+    "Dividends paid to owners of the parent",
+    44
+   ],
+   [
+    "Purchase of own shares, including associated costs",
+    119
+   ],
+   [
+    "Disposal of businesses, net of cash disposed",
+    8
+   ],
+   [
+    "Settlement receipt from loans held with demerged entities",
+    0
+   ],
+   [
+    "Acquisition of subsidiaries",
+    0
+   ],
+   [
+    "Equity accounted investments additions",
+    0
+   ],
+   [
+    "Cash flows from/(used in) discontinued operations",
+    7
+   ],
+   [
+    "Acquisition and disposal costs",
+    2
+   ],
+   [
+    "Settlement of derivatives used in net investment hedging",
+    0
+   ],
+   [
+    "Finance costs on demerger settled net debt",
+    0
+   ],
+   [
+    "GKN UK pension plan buy-in",
+    0
+   ],
+   [
+    "Free cash flow",
+    -97
+   ]
+  ],
+  "net_debt": 1294,
+  "net_debt_covenant": 1230,
+  "leverage": 1.8,
+  "interest_cover": null,
+  "net_debt_bridge": []
+ },
+ "cf": {
+  "adj_op": 45,
+  "dep_ppe": 52,
+  "amort_sw": 21,
+  "restr_prov": -20,
+  "pension": -2,
+  "inv": -71,
+  "rec": -96,
+  "pay": 49,
+  "tax_paid": -8,
+  "int_loans": -34,
+  "int_lease": -3,
+  "other_op_lines": [
+   [
+    "Acquisition and disposal costs",
+    -2
+   ]
+  ],
+  "cfo_cont": -69,
+  "cfo_disc": 39,
+  "cfo": -30,
+  "capex_ppe": -21,
+  "ppe_proceeds": 9,
+  "sw_dev": -4,
+  "acq": 0,
+  "disp_bus": -8,
+  "interest_received": 0,
+  "other_inv_lines": [
+   [
+    "Settlement receipt from loans held with demerged entities",
+    0
+   ],
+   [
+    "Settlement of derivatives used in net investment hedging",
+    0
+   ],
+   [
+    "Equity accounted investment additions",
+    0
+   ]
+  ],
+  "cfi_cont": -24,
+  "cfi_disc": -35,
+  "cfi": -59,
+  "repay": 0,
+  "draw": 7,
+  "debt_costs": 0,
+  "lease_principal": -14,
+  "own_shares": -119,
+  "dividends": -44,
+  "other_fin_lines": [],
+  "cff_cont": -170,
+  "cff_disc": -11,
+  "cff": -181,
+  "net_change": -270,
+  "beg": 468,
+  "fx": 25,
+  "end": 223
+ },
+ "bs": {
+  "gw_int": 7022,
+  "ppe": 2561,
+  "investments": 68,
+  "eai": 432,
+  "dta": 318,
+  "deriv_a_nc": 32,
+  "other_rec_nc": 580,
+  "pension_surplus": 295,
+  "tnca": 11308,
+  "inv": 1002,
+  "rec": 1467,
+  "deriv_a_c": 31,
+  "tax_a": 28,
+  "cash": 293,
+  "hfs_a": 641,
+  "tca": 3462,
+  "ta": 14770,
+  "pay": 2661,
+  "debt_c": 548,
+  "lease_c": 56,
+  "deriv_l_c": 223,
+  "tax_l": 129,
+  "prov_c": 285,
+  "hfs_l": 97,
+  "tcl": 3999,
+  "other_pay_nc": 402,
+  "debt_nc": 973,
+  "lease_nc": 311,
+  "deriv_l_nc": 171,
+  "dtl": 673,
+  "pension_l": 517,
+  "prov_nc": 398,
+  "tncl": 3445,
+  "tl": 7444,
+  "net_assets": 7326,
+  "share_capital": 327,
+  "share_premium": 3271,
+  "merger_reserve": 109,
+  "capital_redemption": 735,
+  "other_reserves": -2330,
+  "translation_hedging": 595,
+  "retained": 4582,
+  "eq_parent": 7289,
+  "nci": 37,
+  "teq": 7326,
+  "scope": "includes Dowlais (pre-demerger)"
+ },
+ "x": {
+  "overdraft": 96,
+  "unbilled": null,
+  "unbilled_increase": null,
+  "factoring": null,
+  "shares_out": null,
+  "treasury": null,
+  "buyback_shares": 112.6,
+  "buyback_cost": 119,
+  "buyback_avg_px": null,
+  "gtf_pmi": null,
+  "restructuring_cash": 15,
+  "fx_usd_avg": 1.3,
+  "fx_eur_avg": 1.19,
+  "fx_usd_close": 1.22,
+  "fx_eur_close": 1.16,
+  "facilities": null,
+  "hedged_rates": null,
+  "guidance": null
+ },
+ "py": {
+  "restated": false,
+  "note": "not filled for H1-22 (per instruction)",
+  "rev": null,
+  "op": null,
+  "adj_op": null,
+  "pbt": null,
+  "pat_cont": null,
+  "adj_pat": null,
+  "adj_eps_d": null,
+  "eng_rev": null,
+  "eng_adj_op": null,
+  "air_rev": null,
+  "air_adj_op": null,
+  "corp_adj_op": null,
+  "cfo": null,
+  "fcf": null,
+  "net_debt": null,
+  "ta": null,
+  "teq": null
+ },
+ "notes": [
+  "All values are the 'Restated (1) 6 months ended 30 June 2022' comparative columns of the 2023 Half-year Financial Report (7-Sep-2023): continuing operations = Aerospace (Engines, Structures) plus corporate; Dowlais (and Ergotron, sold 6-Jul-2022) in discontinued operations.",
+  "Balance sheet at 30-Jun-2022 is shown in the document but is NOT restated: it is the whole group including Dowlais, with Ergotron as held for sale (assets 641, liabilities 97). bs.scope set to 'includes Dowlais (pre-demerger)'. Note 3c gives the continuing split: total assets continuing 7,362 / discontinued 7,408; total liabilities continuing 4,660 / discontinued 2,784 (segment assets and liabilities recorded in seg are the restated continuing rows).",
+  "is.tax -70 = tax credit. is.fin_inc 0 (shown as '-'). is.nci 3 (all within discontinued operations). is.disc -113; loss from discontinued operations attributable to owners (116).",
+  "Per-share data are post-consolidation as published (restated for the 1-for-3 consolidation): weighted shares basic and diluted 1,455m. Adjusted basic and diluted EPS 0.2p.",
+  "is.dps_interim 2.475: note 7 labels the 2022 interim dividend '0.825p (2.475p)' adjusted for the one-for-three consolidation; 0.825p is the amount per pre-consolidation share as originally declared, 2.475p the consolidation-adjusted figure (interpretation of the label - check against the 2022 interim report). This dividend was declared in Sep-2022 and paid in H2 2022 (£33m).",
+  "adj.items labels follow note 4a (restated column). adj.tax_items: tax credit on adjusting items 76 (deferred tax on intangible amortisation 30 + other 46); adjusted tax charge 6, adjusted tax rate 66.7%.",
+  "ngaap.adj_ebitda_covenant 702, ngaap.da 415, ngaap.net_debt 1,294, ngaap.net_debt_covenant 1,230 and ngaap.leverage 1.8x are for the group INCLUDING Dowlais: glossary footnote (4) says the 30-Jun-2022 calculations remain aligned to the original bank compliance certificates and have not been restated for discontinued operations. EBITDA build (12 months to 30-Jun-2022): adjusted operating profit 292 + depreciation/amortisation 415 - imputed lease charge 61 - NCI 6 + other covenant adjustments 62 = 702.",
+  "ngaap.fcf -97, fcf_pre_int_tax -52, adjusted free cash flow -82 are continuing operations (restated). Six-month 'Depreciation and amortisation' in the finance-review table is 73 (= dep_ppe 52 + amort_sw 21, computed cross-check). No net-debt movement table for H1 2022 in this document (net_debt_bridge empty).",
+  "Glossary adjusted operating cash flow (pre-capex), H1 2022 restated: net cash used in operating activities (30); less discontinued (39); restructuring costs paid and movements in provisions 11 (excludes 9 non-cash utilisation of loss-making contract provisions); pension 2; tax 8; interest on loans 34; interest on leases 3; acquisition and disposal costs 2; lease principal (14) = (23).",
+  "cf: continuing lines from the restated statement and note 12; discontinued: operating 39, investing (35), financing (11). cf.repay 0, cf.debt_costs 0, cf.acq 0, cf.interest_received 0 shown as '-'. Net interest paid 37, net tax paid 8 (text). Capital expenditure: gross 25 net of 9 received from the disposal of a property.",
+  "Self-check exception: bs.cash 293 - x.overdraft 96 = 197 vs cf.end 223; the difference of 26 is 'Cash and cash equivalents classified as held for sale' (note 12 cash reconciliation). Not a transcription error.",
+  "Self-check exception: bs.debt_c + bs.debt_nc - bs.cash = 1,228 vs ngaap.net_debt 1,294; note 12 reconciliation: external debt 1,521 - cash 293 - held-for-sale cash 26 = 1,202; + cross-currency swaps 98 - non-cash acquisition fair value adjustments 6 = 1,294. Not a transcription error.",
+  "x.buyback_shares 112.6 = 112,595,520 shares as published in note 7 ('At 30 June 2022, £119 million had been paid to purchase 112,595,520 shares') - this count is PRE-consolidation shares (the 2022 programme pre-dates the 1-for-3 consolidation; total programme 318,003,512 shares for £504 million incl. fees, concluded 1-Aug-2022). Rounded to one decimal (computed rounding). Average price not stated (null). Statement of changes in equity shows purchase of own shares of (500) in H1 2022 (full commitment recognised) vs 119 cash paid.",
+  "x.shares_out, x.treasury, x.unbilled, x.unbilled_increase, x.factoring, x.gtf_pmi, facilities, hedged_rates, guidance, segment KPIs, rev timing split: not presented for H1 2022 in this document.",
+  "FX: six months to 30-Jun-2022 USD average 1.30 / closing 1.22; EUR average 1.19 / closing 1.16.",
+  "Self-checks run: 46 passed, 2 failed (cash-overdraft=end: 197 vs 223; debt-cash=net_debt: 1228 vs 1294)."
+ ]
+}

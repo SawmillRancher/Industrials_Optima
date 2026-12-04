@@ -1,6 +1,6 @@
 # Model lessons: per-model nuances
 
-This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 33 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
+This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 34 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
 
 **How to use it:** before you build, find the two or three models most like the new company in the finder below and read their entries in full. Each entry links its lessons to playbook phases through the tags [sources] [extraction] [basis] [build] [bridges] [calibration] [BS/CF] [valuation] [QA] [tooling].
 
@@ -18,12 +18,12 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
 | Backlog, book-to-bill and government contracts | BWXT, HII, CW, WAB |
 | Serial acquirer (M&A lever, acquired vs organic) | HEI, LOAR, TDY, WCN, CSGP |
 | Large pending or just-closed deal | DHR (Masimo, StatLab), CTAS (UniFirst), CHRW (RXO pro forma tab), MLM (LNA), CSGP (Zonda), UBER (Delivery Hero), ESAB (Eddyfi), TMO |
-| Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM |
+| Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM, MRO (Dowlais demerger) |
 | Adjusted-measure definition changed over time | TDY, LOAR, RBA, MLM, VMC, CPRT, LECO |
 | Company publishes no non-GAAP measures or no guidance | ODFL, HEI, BC, RMS, DHR (EBITDA), STE (EBITDA) |
 | Operating-ratio guidance (trucking / LTL) | SAIA, ODFL, XPO, TFII |
-| IFRS, non-USD, or not an SEC registrant | ONON (CHF, 20-F), RMS (EUR, AMF filings), BC (EUR), TFII (40-F) |
-| Half-year reporter | RMS, BC |
+| IFRS, non-USD, or not an SEC registrant | ONON (CHF, 20-F), RMS (EUR, AMF filings), BC (EUR), TFII (40-F), MRO (GBP / pence, FCA NSM) |
+| Half-year reporter | RMS, BC, MRO |
 | Recent IPO (short history from the prospectus) | LOAR, ONON, KRMN |
 | Non-December fiscal year / 52–53-week years | STE (Mar), CTAS (May), HEI (Oct), WWD (Sep), CPRT (Jul), TDY (52/53-week) |
 | Net-cash balance sheet | RMS, CPRT, ODFL |
@@ -210,6 +210,23 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
   - [bridges] Store the company's line-item wording and amounts per period as a comment on the total-adjustments cell. Category rows can then stay few while the audit trail is kept.
   - [bridges] Narrative-only per-share bridges: input $/share as published (split-adjusted) and convert at diluted shares in a separately labelled row.
   - [build] Without published orders, derive implied orders from the backlog roll-forward and label what it includes (FX, acquired backlog).
+
+### MRO — Melrose Industries PLC (MLM template via WWD kit; IFRS / GBP m, per-share in pence / Dec FY, H1/H2 reporter; not an SEC registrant)
+- **Coverage & basis:** H1/22–H1/26 in H1 / H2 / FY columns, H2/26E calibrated, 2027E–31E. EDGAR holds only F-6 ADR forms and two tender-offer schedules with no financial statements, so on the user's instruction everything comes from the FCA National Storage Mechanism (RNS results announcements, half-year reports, annual reports). Continuing operations only: the Dowlais demerger (20-Apr-2023) makes the group a pure aerospace business, so 2022 uses the demerger-restated comparatives, the balance sheet starts at 30-Jun-2023, and FY2019–21 carry only an Aerospace-segment memo (revenue and adjusted operating profit).
+- **Operating build:** Engines and Airframes (revenue growth × adjusted operating margin) plus corporate costs. The Garden Grove incident (2026) is its own block: lost revenue and profit layered on Airframes, exceptional costs as an adjusting item, and a provision roll-forward for the cash.
+- **Bridges & definitions:** Operating profit → adjusted operating profit → adjusted EBITDA (published only FY2024–25) → full-cost adjusted operating profit (after c.£245m a year of acquired-intangible amortisation) for NOPAT. Adjusted EPS in pence. Company free cash flow is rebuilt from the IFRS cash flow with the glossary's reconciling items and tied in every period.
+- **Data quirks & corrections:** RNS text flattens multi-line table cells, so a regex parser is unreliable; each period was extracted by reading against the schema with self-checks. Unbilled work done is disclosed on different bases at half year and full year, so the model uses the variable consideration recognised in the period. H1/23 borrowings − cash differs from published net debt by £2m (fair-value adjustment). FY2023 total assets were later restated; the original is kept.
+- **Calibration & scenarios:** FY26 guidance is by segment and **excludes** Garden Grove. H2/26E = guidance end-point − H1 actual per segment, with the incident added on top and two check rows confirming the ex-incident total equals guidance. FCF guidance is an unforced information row. The company's 2029 targets (£5bn / £1.2bn+ / £600m) are memo comparisons. All guidance is flagged "not on EDGAR — unverified against EDGAR".
+- **Balance sheet, cash & capital:** Non-current receivables grow with the unbilled variable consideration (c.£350m a year, the main gap between adjusted profit and cash). Borrowings plug to £150m minimum cash; capitalised debt-raising costs are netted against the borrowings carrying amount. Buybacks plug to target leverage (Base 1.5x, the bottom of the 1.5–2.0x range, because EBITDA includes the unbilled revenue and the facilities are c.£2.4bn), with a facility-headroom memo row. Net debt excludes leases (company definition).
+- **Valuation:** 535p (user-provided). Template 2025A → FY2026E, so the DCF's explicit years start in FY2027E and net debt is at 31-Dec-2026E. Leases are operating costs in the DCF. Every formula that crosses GBP m and pence carries a ×100 or ÷100.
+- **Reusable lessons:**
+  - [sources] For a UK issuer that is not an SEC registrant, the FCA National Storage Mechanism is the EDGAR equivalent: search its API by LEI and download the RNS HTML and annual-report PDFs. Say so in header row 3 and flag all guidance as unverified against EDGAR.
+  - [extraction] RNS announcements flatten multi-line cells; extract against a schema with arithmetic self-checks rather than trusting a table parser.
+  - [basis] After a demerger that changes what the company is, start the history at the continuing-operations comparatives and keep earlier years only as a segment memo; don't load balance sheets that still include the demerged business.
+  - [build] With half-year columns, make every H2 cell a formula (flow = FY − H1, balance = FY) so no H2 number is typed.
+  - [calibration] When guidance excludes a named incident, calibrate the ex-incident build to guidance and layer the incident in its own block, with a check row on the ex-incident total.
+  - [BS/CF] Debt-raising costs paid in cash must reduce the borrowings carrying amount (or be expensed), otherwise the balance sheet is out by exactly that amount.
+  - [valuation] For a pence-quoted share with a GBP m model, convert in each per-share and market-cap formula (Bull-Base-Bear FCF/share and market cap; DCF implied price, sensitivity grid and reverse DCF) and label the units.
 
 ## Construction materials
 

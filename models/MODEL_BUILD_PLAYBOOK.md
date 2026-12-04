@@ -1,6 +1,6 @@
 # Three-statement model build playbook
 
-The standard process for building a new company model from scratch. It folds in everything learned across the 33 models built
+The standard process for building a new company model from scratch. It folds in everything learned across the 34 models built
 so far (TFI, Copart ×2, R&Y, HII, RBA, TDY, KRMN, MLM, VMC, RMS, CLH, WAB, XPO, CHRW, ODFL, SAIA, BC, WCN, HEI, LOAR, ONON,
 CSGP, DHR, TMO, CTAS, STE, UBER, LECO ×2, BWXT, CW, ESAB, WWD). Section 5 holds the rules consolidated from every build.
 
@@ -275,7 +275,7 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
 
 ---
 
-## 5. Lessons from all 33 builds
+## 5. Lessons from all 34 builds
 
 These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`](MODEL_LESSONS.md). Each was found independently in one or more builds; the models that taught it are in brackets. They extend the checklist in section 3, and where the two disagree, this section wins.
 
@@ -283,6 +283,7 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
 - **Share price fallback.** With market sites blocked and no price from the user, use the latest SEC-filed price: the 10-Q Part II Item 2 average repurchase price, or a Form 4 transaction / withholding price. Cite the form and date, and flag "update to market". Don't use unverifiable web quotes. [WWD, BWXT, MLM, CLH, WAB, CSGP, CTAS, UBER]
 - **XBRL can be wrong, not just incomplete.** Facts tagged 0, tags retired mid-history into a combined concept, and sign flips all occur. Tie every XBRL-sourced fact to the face statement before using it as a primary input. For as-originally-reported checks, use the earliest-filed fact, and compare absolute values where the tag's sign convention changed. [TFI, ODFL]
 - **Foreign filers' EDGAR history starts at the US listing.** Record reporting-currency switches and keep an FX reference series for any manually entered earlier data. For non-SEC issuers, confirm EDGAR holds only F-6 ADR CIKs, say so in header row 3, and source from the home regulator's filings. [TFI, RBA, RMS]
+- **UK issuers that are not SEC registrants.** The FCA National Storage Mechanism (NSM) is the EDGAR equivalent: query `https://api.data.fca.org.uk/search?index=nsm-search` by LEI, then download the RNS HTML and annual-report PDFs from `https://data.fca.org.uk/artefacts/`. Both hosts must be on the environment's network allowlist. Use it only when the user agrees to go outside EDGAR, state the source in header row 3, and flag guidance "not on EDGAR — unverified against EDGAR". RNS text flattens multi-line table cells, so extract against the schema with self-checks instead of a table parser. [MRO]
 - **Derivations when releases are thin:**
   - Acquired sales = (total growth % − organic growth %) × prior-year revenue. [KRMN]
   - Working capital from a single-line CFO = CFO − NI − D&A − SBC − deferred tax, using XBRL for the components and noting missing tags. [WWD]
@@ -341,6 +342,7 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
 - **Two-class / participating preferred:** the adjusted-NI bridge needs an "allocation to preferred" line, and the preferred is deducted in the EV bridge. [RBA]
 
 ### 5.5 Calibration
+- **Guidance that excludes a named incident.** Calibrate the ex-incident build to the guidance end-point and layer the incident (lost revenue, lost profit, exceptional costs, cash) in its own block, with a check row on the ex-incident total. [MRO]
 - **Order of operations.** Apply every explicitly guided driver first, then solve one uniform Δ on the least-guided driver. Use a "sensitivity to +1.00" helper row for a closed-form linear solve, with no goal-seek and no circularity. [VMC, MLM, TDY, WAB, DHR, LOAR, CSGP]
 - **EPS guidance → operating target:** required adjusted OI = EPS × guidance share count (ex future buybacks) ÷ (1 − guided ETR) + net interest − adjusted other income, less the actual YTD. Then solve margins to it. [DHR, CTAS, STE, WAB, WWD]
 - **Two anchors in one year:** if a quarterly guide and a FY guide both exist, solve Q3 to the quarter and Q4 to the year with separate Δs and checks. For one-quarter-ahead guidance only, carry the solved Δ forward. [DHR, ONON, TDY, UBER]
@@ -355,6 +357,8 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
 - **No guidance:** leave targets as optional blank inputs; don't invent them. [HEI, BC]
 
 ### 5.6 Balance sheet, cash and capital
+- **Debt-raising costs.** Cash paid to raise debt must reduce the borrowings carrying amount (or be expensed); if it only appears in the cash flow, the balance sheet is out by exactly that amount. [MRO]
+- **Half-year reporters.** Make every H2 cell a formula (flow = FY − H1, balance = FY) so no H2 number is typed. [MRO, BC]
 - **Current year with actual quarters:**
   - Roll the year-end BS from the latest quarter-end BS plus the remaining flows.
   - Seed shares from the latest cover-page count.
@@ -389,6 +393,7 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
 - **Reconcile BS cash vs CF ending cash with a memo line** when definitions differ (overdraft, restricted cash, disc-ops cash). [ONON, CSGP, DHR]
 
 ### 5.7 Valuation
+- **Pence-quoted shares.** With a GBP m model and a price in pence, every formula that crosses the two needs ×100 or ÷100: Bull-Base-Bear FCF/share and market cap, DCF implied price, sensitivity grid, target-IRR price and reverse DCF. Label the units in each row. [MRO]
 - **Standard NOPAT basis** (the builds diverged here; this is now the rule):
   - NOPAT = (adjusted EBIT before acquired-intangible amortization − SBC − cash restructuring / integration / legal items the company excludes) × (1 − tax), with a depreciation-only add-back.
   - Use the company's assumed non-GAAP tax rate when the GAAP ETR is distorted.

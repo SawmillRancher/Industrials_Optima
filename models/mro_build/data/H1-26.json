@@ -1,0 +1,753 @@
+{
+ "period": "H1-26",
+ "period_end": "2026-06-30",
+ "months": 6,
+ "sources": {
+  "results": "https://data.fca.org.uk/artefacts/NSM/RNS/5a467631-6278-45e0-abf5-88cdf7784003.html",
+  "other": null
+ },
+ "basis": "as originally reported",
+ "is": {
+  "rev": 1873,
+  "cos": 1355,
+  "gp": 518,
+  "opex": 364,
+  "op": 154,
+  "fin_cost": 65,
+  "fin_inc": 0,
+  "pbt": 89,
+  "tax": 14,
+  "pat_cont": 75,
+  "disc": null,
+  "pat": 75,
+  "nci": null,
+  "pat_parent": 75,
+  "eps_b": 6.0,
+  "eps_d": 6.0,
+  "eps_b_total": null,
+  "sh_b": 1250,
+  "sh_d": 1252,
+  "sh_d_adj": 1252,
+  "adj_op": 347,
+  "adj_pbt": 282,
+  "adj_pat": 222,
+  "adj_eps_b": 17.8,
+  "adj_eps_d": 17.7,
+  "dps_interim": 2.7,
+  "dps_final": null,
+  "per_share_basis": "post_consolidation",
+  "adj_tax": 60,
+  "adj_tax_rate_pct": 21.3,
+  "tax_current": 13,
+  "tax_deferred": 1,
+  "interim_dividend_total": 34
+ },
+ "seg": {
+  "engines": {
+   "rev": 896,
+   "adj_op": 303,
+   "op": 246,
+   "capex": 29,
+   "dep_owned": 20,
+   "dep_leased": 5,
+   "assets": 4969,
+   "liabilities": 2004
+  },
+  "airframes": {
+   "name": "Airframes",
+   "rev": 977,
+   "adj_op": 62,
+   "op": -13,
+   "capex": 19,
+   "dep_owned": 33,
+   "dep_leased": 11,
+   "assets": 2214,
+   "liabilities": 1245
+  },
+  "corporate": {
+   "adj_op": -18,
+   "op": -79,
+   "capex": 0,
+   "dep_owned": 0,
+   "dep_leased": 1,
+   "assets": 724,
+   "liabilities": 1799
+  },
+  "rev_point_in_time": null,
+  "rev_over_time": null,
+  "geo_rev": {
+   "uk": 259,
+   "rest_of_europe": 291,
+   "north_america": 1280,
+   "other": 43
+  },
+  "kpis": {
+   "engines_oe_growth": "OE up 23% (constant currency)",
+   "engines_aftermarket_growth": "aftermarket up 15% (constant currency)",
+   "variable_consideration": 206,
+   "civil_pct": 71,
+   "defence_pct": 29,
+   "other": {
+    "airframes_civil_pct": 63,
+    "airframes_defence_pct": 37,
+    "airframes_defence_growth": "14%",
+    "airframes_civil_growth": "-1%",
+    "engines_rev_growth_cc": "19%",
+    "airframes_rev_growth_cc": "4%",
+    "group_rev_growth_cc": "10%",
+    "adj_op_growth_cc": "16%",
+    "engines_adj_margin_pct": 33.8,
+    "airframes_adj_margin_pct": 6.3,
+    "group_adj_margin_pct": 18.5,
+    "airframes_adj_margin_ex_garden_grove_pct": 7.2,
+    "garden_grove_rev_impact": -16,
+    "garden_grove_adj_op_impact": -9,
+    "garden_grove_site_revenue_fy2025": 136,
+    "fx_translation_rev_impact": -28,
+    "fx_translation_adj_op_impact": -11,
+    "engines_legacy_narrowbody_growth": "27%",
+    "engines_repair_growth": "27%",
+    "engines_governmental_growth": "29%",
+    "corporate_costs_split": "£13m operating costs, £3m compensation for an executive Director connected to forfeited awards, £2m Performance Share Plan"
+   }
+  },
+  "seg_note": "Engines and Airframes plus corporate cost centre (note 3); no recast in this document. Segment totals of capex 48, dep owned 53, dep leased 17."
+ },
+ "adj": {
+  "items": [
+   [
+    "Amortisation of intangible assets acquired in business combinations",
+    124
+   ],
+   [
+    "Losses/(gains) in derivatives and associated financial assets and liabilities",
+    56
+   ],
+   [
+    "Garden Grove incident costs",
+    13
+   ],
+   [
+    "Restructuring costs",
+    0
+   ],
+   [
+    "Net changes in fair value items",
+    0
+   ],
+   [
+    "Acquisition and disposal related gains and losses",
+    0
+   ],
+   [
+    "Impairment of assets",
+    0
+   ],
+   [
+    "Melrose equity-settled compensation scheme charges",
+    0
+   ]
+  ],
+  "total_op": 193,
+  "fin_items": [],
+  "total_pbt": 193,
+  "tax_items": [
+   [
+    "Tax effect of adjustments to profit before tax: Amortisation of intangible assets acquired in business combinations",
+    -29
+   ],
+   [
+    "Tax effect of adjustments to profit before tax: Losses/gains in derivatives and associated financial assets and liabilities",
+    -15
+   ],
+   [
+    "Tax effect of adjustments to profit before tax: Garden Grove incident costs",
+    -2
+   ],
+   [
+    "Tax effect of adjustments to profit before tax: Restructuring costs",
+    0
+   ],
+   [
+    "Tax effect of adjustments to profit before tax: Net changes in fair value items",
+    0
+   ],
+   [
+    "Tax effect of adjustments to profit before tax: Impairment of assets",
+    0
+   ],
+   [
+    "Tax effect of significant restructuring",
+    0
+   ]
+  ],
+  "total_pat": 147,
+  "items_by_segment": {
+   "engines": {
+    "amortisation": 62,
+    "derivatives": -5,
+    "garden_grove": 0
+   },
+   "airframes": {
+    "amortisation": 62,
+    "derivatives": 0,
+    "garden_grove": 13
+   },
+   "corporate": {
+    "amortisation": 0,
+    "derivatives": 61,
+    "garden_grove": 0
+   }
+  },
+  "cash_note": "Adjustments to operating profit identified above resulted in a net cash spend of £11 million (2025: £22 million) in the period, being cash costs associated with the Garden Grove incident of £5 million (2025: £nil), cash costs associated with restructuring programmes of £6 million (2025: £17 million) and £nil (2025: £5 million) of cash costs associated with legacy Melrose operations.",
+  "garden_grove_note": "Costs incurred associated with the Garden Grove incident totalled £13 million (2025: £nil) during the period, relating to initial response, recovery and advisory costs incurred. ... we currently anticipate incurring additional exceptional costs of between £25 million and £30 million in the second half. No provision has been made for regulatory inquiries / more than thirty civil litigation actions (note 13)."
+ },
+ "ngaap": {
+  "adj_ebitda": 825,
+  "adj_ebitda_covenant": 782,
+  "da": 141,
+  "adj_ebitda_recon": [
+   [
+    "Adjusted operating profit",
+    684
+   ],
+   [
+    "Depreciation of property, plant and equipment and amortisation of computer software and development costs",
+    141
+   ],
+   [
+    "Adjusted EBITDA",
+    825
+   ],
+   [
+    "Imputed lease charge",
+    -46
+   ],
+   [
+    "Other adjustments required for banking covenant leverage purposes",
+    3
+   ],
+   [
+    "Adjusted EBITDA for banking covenant leverage purposes",
+    782
+   ]
+  ],
+  "fcf": 13,
+  "fcf_pre_int_tax": null,
+  "fcf_pre_factoring": 28,
+  "fcf_table": [
+   [
+    "Adjusted operating profit",
+    347
+   ],
+   [
+    "Depreciation and amortisation",
+    70
+   ],
+   [
+    "Variable consideration",
+    -206
+   ],
+   [
+    "Positive non-cash impact from loss-making contracts",
+    -4
+   ],
+   [
+    "Lease obligation payments",
+    -18
+   ],
+   [
+    "Working capital movements: Inventory",
+    -89
+   ],
+   [
+    "Working capital movements: Receivables and payables (excluding factoring)",
+    89
+   ],
+   [
+    "Capital expenditure",
+    -52
+   ],
+   [
+    "Restructuring",
+    -6
+   ],
+   [
+    "Garden Grove incident",
+    -5
+   ],
+   [
+    "GTF PMI payments",
+    -27
+   ],
+   [
+    "Net interest and net tax paid",
+    -71
+   ],
+   [
+    "Net other",
+    0
+   ],
+   [
+    "Free cash flow pre-factoring",
+    28
+   ],
+   [
+    "Net cash flow from factoring arrangements",
+    -15
+   ],
+   [
+    "Free cash flow",
+    13
+   ]
+  ],
+  "fcf_recon": [
+   [
+    "Net increase in cash and cash equivalents (net of bank overdrafts)",
+    43
+   ],
+   [
+    "Debt related: Drawings on borrowing facilities",
+    -150
+   ],
+   [
+    "Debt related: Costs of raising debt finance",
+    3
+   ],
+   [
+    "Equity related: Dividends paid to owners of the parent",
+    60
+   ],
+   [
+    "Equity related: Purchase of own shares, including associated costs",
+    70
+   ],
+   [
+    "Equity related: Melrose equity-settled compensation scheme related payments",
+    0
+   ],
+   [
+    "Acquisition and disposal related: Acquisition of subsidiaries, net of cash acquired",
+    0
+   ],
+   [
+    "Acquisition and disposal related: Disposal of investments",
+    0
+   ],
+   [
+    "Acquisition and disposal related: Capital return from investments",
+    -13
+   ],
+   [
+    "Acquisition and disposal related: Disposal of businesses, net of cash disposed",
+    0
+   ],
+   [
+    "Acquisition and disposal related: Other",
+    0
+   ],
+   [
+    "Free cash flow",
+    13
+   ]
+  ],
+  "net_debt": 1530,
+  "net_debt_covenant": 1516,
+  "net_debt_fx_impact": -14,
+  "leverage": 1.8,
+  "leverage_covenant": 1.9,
+  "interest_cover": 7.2,
+  "interest_cover_recon": [
+   [
+    "Adjusted EBITDA for banking covenant leverage purposes",
+    782
+   ],
+   [
+    "Adjusted EBITDA from businesses disposed in the period",
+    0
+   ],
+   [
+    "Adjusted EBITDA for interest cover",
+    782
+   ],
+   [
+    "Interest on bank loans and overdrafts",
+    92
+   ],
+   [
+    "Interest on factoring facilities",
+    17
+   ],
+   [
+    "Finance income",
+    0
+   ],
+   [
+    "Net finance charges for covenant purposes",
+    109
+   ]
+  ],
+  "net_debt_bridge": [
+   [
+    "Opening net debt",
+    -1407
+   ],
+   [
+    "Free cash flow",
+    13
+   ],
+   [
+    "Amounts paid to shareholders including associated costs",
+    -130
+   ],
+   [
+    "Capital return from investments",
+    13
+   ],
+   [
+    "FX and other non-cash movements",
+    -19
+   ],
+   [
+    "Net debt at 30 June 2026 at closing exchange rates",
+    -1530
+   ]
+  ],
+  "net_debt_note11": {
+   "columns": [
+    "At 1 January 2026",
+    "Cash flow",
+    "Acquisitions and disposals",
+    "Other non-cash movements",
+    "Effect of foreign exchange",
+    "At 30 June 2026"
+   ],
+   "External debt (excluding bank overdrafts and unamortised finance costs)": [
+    -1563,
+    -150,
+    0,
+    0,
+    -19,
+    -1732
+   ],
+   "Unamortised finance costs": [
+    2,
+    3,
+    0,
+    -2,
+    0,
+    3
+   ],
+   "External debt (excluding bank overdrafts)": [
+    -1561,
+    -147,
+    0,
+    -2,
+    -19,
+    -1729
+   ],
+   "Cash and cash equivalents, net of bank overdrafts": [
+    154,
+    30,
+    13,
+    0,
+    2,
+    199
+   ],
+   "Net debt": [
+    -1407,
+    -117,
+    13,
+    -2,
+    -17,
+    -1530
+   ]
+  }
+ },
+ "cf": {
+  "adj_op": 347,
+  "dep_ppe": 53,
+  "amort_sw": 17,
+  "restr_prov": -13,
+  "pension": -2,
+  "inv": -89,
+  "rec": -272,
+  "pay": 113,
+  "tax_paid": -9,
+  "int_loans": -55,
+  "int_lease": -7,
+  "other_op_lines": [
+   [
+    "Divisional management incentive scheme related payments",
+    0
+   ],
+   [
+    "Melrose equity-settled compensation scheme related payments",
+    0
+   ]
+  ],
+  "cfo_cont": 83,
+  "cfo_disc": null,
+  "cfo": 83,
+  "capex_ppe": -47,
+  "ppe_proceeds": 0,
+  "sw_dev": -5,
+  "acq": 0,
+  "disp_bus": 0,
+  "interest_received": null,
+  "other_inv_lines": [
+   [
+    "Disposal of investments",
+    0
+   ],
+   [
+    "Capital return from investments",
+    13
+   ]
+  ],
+  "cfi_cont": -39,
+  "cfi_disc": null,
+  "cfi": -39,
+  "repay": null,
+  "draw": 150,
+  "debt_costs": -3,
+  "lease_principal": -18,
+  "own_shares": -70,
+  "dividends": -60,
+  "other_fin_lines": [],
+  "cff_cont": -1,
+  "cff_disc": null,
+  "cff": -1,
+  "net_change": 43,
+  "beg": 154,
+  "fx": 2,
+  "end": 199
+ },
+ "bs": {
+  "gw_int": 2578,
+  "ppe": 867,
+  "investments": 44,
+  "eai": 5,
+  "dta": 682,
+  "deriv_a_nc": 53,
+  "other_rec_nc": 1742,
+  "pension_surplus": 18,
+  "tnca": 5989,
+  "inv": 638,
+  "rec": 1061,
+  "deriv_a_c": 19,
+  "tax_a": 0,
+  "cash": 200,
+  "hfs_a": 0,
+  "tca": 1918,
+  "ta": 7907,
+  "pay": 1622,
+  "debt_c": 51,
+  "lease_c": 29,
+  "deriv_l_c": 22,
+  "tax_l": 19,
+  "prov_c": 46,
+  "hfs_l": 0,
+  "tcl": 1789,
+  "other_pay_nc": 551,
+  "debt_nc": 1679,
+  "lease_nc": 294,
+  "deriv_l_nc": 18,
+  "dtl": 604,
+  "pension_l": 29,
+  "prov_nc": 84,
+  "tncl": 3259,
+  "tl": 5048,
+  "net_assets": 2859,
+  "share_capital": 1,
+  "share_premium": 1000,
+  "merger_reserve": 109,
+  "capital_redemption": null,
+  "other_reserves": -2330,
+  "translation_hedging": 191,
+  "retained": 3888,
+  "eq_parent": 2859,
+  "nci": null,
+  "teq": 2859,
+  "scope": "continuing group"
+ },
+ "x": {
+  "overdraft": 1,
+  "unbilled": null,
+  "unbilled_increase": 206,
+  "factoring": 387,
+  "factoring_bridge": [
+   [
+    "Opening factoring utilisation",
+    396
+   ],
+   [
+    "FX movements",
+    6
+   ],
+   [
+    "Net cash (outflow)/inflow",
+    -15
+   ],
+   [
+    "Factoring utilisation at 30 June",
+    387
+   ]
+  ],
+  "shares_out": 1246,
+  "shares_out_prior_year_end": 1258,
+  "treasury": null,
+  "buyback_shares": 11.792313,
+  "buyback_cost": 70,
+  "buyback_avg_px": null,
+  "buyback_programmes": [
+   {
+    "programme": "£250 million, 18-month, commenced 1 October 2024, completed 31 March 2026",
+    "shares": 9416570,
+    "avg_px_pence": 595,
+    "cash_consideration": 56
+   },
+   {
+    "programme": "£175 million, 12-month, commenced 1 April 2026, paused (Garden Grove)",
+    "shares": 2375743,
+    "avg_px_pence": 500,
+    "cash_consideration": 12
+   },
+   {
+    "programme": "cash paid in the period for share purchases that occurred in the prior year",
+    "shares": null,
+    "avg_px_pence": null,
+    "cash_consideration": 2
+   }
+  ],
+  "buyback_retained_earnings_charge": 33,
+  "buyback_liability_close_period": 1,
+  "dividends_paid": 60,
+  "dividend_paid_desc": "Final dividend for the year ended 31 December 2025 of 4.8p",
+  "gtf_pmi": 27,
+  "restructuring_cash": 6,
+  "garden_grove_cash": 5,
+  "net_interest_paid": 62,
+  "net_tax_paid": 9,
+  "pension_contributions": 2,
+  "provisions_total": 130,
+  "restructuring_provision": 8,
+  "pension_assets": 564,
+  "pension_liabilities": 575,
+  "pension_net_deficit": 11,
+  "fx_usd_avg": 1.34,
+  "fx_eur_avg": 1.15,
+  "fx_usd_close": 1.33,
+  "fx_eur_close": 1.16,
+  "fx_sensitivity": "A 1 cent strengthening: adjusted operating profit +£5m (USD, 0.7%), +£1m (EUR, 0.1%) full-year; gross debt +£11m (USD), +£2m (EUR). Transactional hedge coverage approximately 90%.",
+  "facilities": "Therefore, the Group's bank facilities as at 30 June 2026 totalled US$1,610 million, €755 million and £350 million. [At 31 December 2025: US$1,680 million, €755 million and £350 million.] Within these amounts, US$1,610 million, €400 million and £300 million were extended in the Period to April 2027 with the potential to be further extended to April 2028 at the Group's option. In addition, and during the Period, the £50 million facility maturing in January 2026 was extended to January 2027 and, for the €355 million facilities maturing in January 2027, the Group has arranged for the potential to extend the facilities for a further year at the Group's option. The US$70 million facility matured during the Period. In addition to the headroom of £484 million on committed facilities, there are a number of uncommitted overdraft, guarantee and borrowing facilities made available to the Group. Banking covenant leverage test level 3.5x (1.9x at 30 June 2026); interest cover test 4.0x (7.2x). Margins at 30 June 2026: Term Loan 1.40%-1.75% (range 0.90%-2.40%); Revolving Credit Facilities 1.40%-1.75% (range 1.00%-2.40%). The Group's cost of drawn debt for the next 12 months is currently expected to be approximately 5.3%.",
+  "facilities_table": {
+   "columns": [
+    "Size (local ccy m)",
+    "Drawn (local ccy m)",
+    "Headroom (local ccy m)",
+    "Headroom (GBP m)"
+   ],
+   "Term loan USD": [
+    549,
+    549,
+    0,
+    0
+   ],
+   "Term loan EUR": [
+    415,
+    280,
+    135,
+    116
+   ],
+   "Revolving credit facility USD": [
+    1061,
+    982,
+    79,
+    60
+   ],
+   "Revolving credit facility GBP": [
+    350,
+    311,
+    39,
+    39
+   ],
+   "Revolving credit facility EUR": [
+    340,
+    28,
+    312,
+    269
+   ],
+   "Total (GBP)": {
+    "size": 2216,
+    "drawn": 1732,
+    "headroom": 484
+   }
+  },
+  "hedged_rates": "The Group uses financial derivatives to fix a portion of the interest cost on its committed bank facilities. The maximum weighted average rates, excluding the bank margin, the Group will pay on the fixed portions of its US Dollar, Euro and Sterling bank debt are 3.7%, 2.5% and 3.9% respectively.",
+  "guidance": [
+   "Excluding the impact of the Garden Grove incident, our guidance for the full year, which assumes an average exchange rate of 1 GBP = US$1.37, is unchanged:",
+   "Revenue between £3,750 million and £3,950 million",
+   "Adjusted operating profit of between £700 million and £750 million, reflecting an adjusted operating margin of c.19% at the mid-point",
+   "Variable consideration of between £340 million and £380 million",
+   "Free cash flow after interest and tax of £150 million to £200 million",
+   "Factoring utilisation expected to increase in line with Group revenue growth, generating a net cash inflow of between £30 million and £50 million which is included within the free cash flow guidance for the year",
+   "Guidance table (Excluding Garden Grove impact, million): Revenue: Engines £1,700 - £1,800; Airframes £2,050 - £2,150; Group £3,750 - £3,950. Adjusted operating profit: Engines £565 - £595; Airframes £170 - £190; PLC costs (c.£35); Group £700 - £750. Free cash flow £150 - £200",
+   "Garden Grove is expected to produce at around 50% of its normal capacity until full production is resumed, reducing monthly revenue, operating profit and cash by c.£6 million. In addition, we currently anticipate incurring additional exceptional costs of between £25 million and £30 million in the second half.",
+   "We have taken the decision to pause the current £175 million share buyback programme pending clarification of the impact of the Garden Grove incident, including from regulatory and legal processes.",
+   "Medium-term: this includes the delivery of £600 million of free cash flow (after interest and tax) in 2029; GTF programmes turning cash positive in 2028; target leverage ratio of between 1.5x to 2.0x.",
+   "The Group's factoring balance (£396 million as at 31 December 2025) is expected to grow in line with the annual growth rate in Group revenue, before any translational foreign exchange impacts."
+  ]
+ },
+ "py": {
+  "restated": false,
+  "note": "Six months ended 30 June 2025 columns; not labelled restated. net_debt is the 30 June 2025 figure from note 11 (1,404); the highlights table compares net debt and leverage with 31 December 2025 (1,407; 1.8x). ta / teq are the 30 June 2025 balance sheet column.",
+  "rev": 1720,
+  "op": 441,
+  "adj_op": 310,
+  "pbt": 379,
+  "pat_cont": 285,
+  "adj_pat": 194,
+  "adj_eps_d": 15.1,
+  "eng_rev": 781,
+  "eng_adj_op": 261,
+  "air_rev": 939,
+  "air_adj_op": 63,
+  "corp_adj_op": -14,
+  "cfo": 8,
+  "fcf": -54,
+  "net_debt": 1404,
+  "ta": 7330,
+  "teq": 2852,
+  "net_debt_dec25": 1407,
+  "leverage_dec25": 1.8,
+  "leverage_jun25": 2.0,
+  "interest_cover_dec25": 6.9,
+  "adj_ebitda_ltm_jun25": 740,
+  "adj_ebitda_fy25": 785,
+  "sh_d": 1283,
+  "factoring_jun25": 340,
+  "factoring_dec25": 396,
+  "variable_consideration": 182,
+  "fcf_pre_factoring": -85
+ },
+ "notes": [
+  "Blocks: income statement = Condensed Consolidated Income Statement; segments = note 3 a-e; adjusting items = note 4 a-c; tax = note 5; EPS/shares = note 6; dividends and buyback cash = note 7; cash flow = statement + note 11; balance sheet = Condensed Consolidated Balance Sheet; APMs = Glossary; fcf_table, net_debt_bridge, factoring, FX, facilities = Chief Financial Officer's Review.",
+  "Balance sheet rows where the second cell is a note number, not a value: Retirement benefit surplus (note 10) = 18; Lease obligations (note 12) = 29 current / 294 non-current; Provisions (note 8) = 46 current / 84 non-current; Retirement benefit obligations (note 10) = 29. Confirmed against notes 8, 10 and 12.",
+  "is.nci, bs.nci, is.disc: no such line presented ('All results arise from continuing operations'; profit and equity wholly attributable to owners of the parent) -> null. bs.capital_redemption not presented -> null. bs.hfs_a / hfs_l: no held-for-sale line -> 0 per schema.",
+  "is.fin_inc shown as '-' -> 0. cf.repay: no repayment line presented -> null. cf.interest_received not presented -> null.",
+  "is.sh_d_adj: one diluted share count (1,252m) is used for both statutory and adjusted diluted EPS.",
+  "ngaap.adj_ebitda / da / adj_ebitda_covenant are 12 months ended 30 June 2026 (LTM) as shown in the glossary; no six-month EBITDA is presented. ngaap.leverage 1.8x = covenant net debt at average rates (1,516) / Adjusted EBITDA (825); leverage_covenant 1.9x uses 782.",
+  "ngaap.fcf_table 'Depreciation and amortisation' 70 = dep PPE 53 + software/development amortisation 17 (matches note 11). fcf_table 'Capital expenditure' (52) = PPE (47) + software/development (5) per cash flow; segment note capex is 48 (accrual basis).",
+  "ngaap.fcf_pre_int_tax not presented -> null; the document presents 'Free cash flow pre-factoring' 28 instead (extra key fcf_pre_factoring).",
+  "x.buyback_shares 11.792313m is COMPUTED = 9,416,570 (GBP250m programme, avg 595p, cash GBP56m) + 2,375,743 (GBP175m programme, avg 500p, cash GBP12m). x.buyback_cost 70 = total cash spend in the period as stated (56 + 12 + 2 paid for prior-year purchases); amount recognised in retained earnings is 33 (after release of the 38 year-end liability and a new 1 liability). A blended average price is not published -> buyback_avg_px null; see buyback_programmes.",
+  "x.shares_out sentence: 'The number of ordinary shares in issue, excluding treasury shares, has reduced by 1% from 1,258 million at 31 December 2025 to 1,246 million at 30 June 2026.' Treasury share count not stated -> null.",
+  "x.unbilled: the balance of the unbilled work done / variable consideration contract asset is not stated in this document -> null. unbilled_increase 206 from note 11 footnote 2 ('The change in receivables includes increases to unbilled work done contract assets of GBP206 million') and the finance review ('Variable consideration, excluding exchange adjustments').",
+  "x.factoring 387 = 'non-recourse factoring and customer supply chain finance arrangement' at 30 June 2026 (31 Dec 2025: 396); net cash outflow 15 in the period.",
+  "seg.rev_point_in_time / rev_over_time not presented in the half-year report -> null. Civil 71% / defence 29% of Group revenue from the CEO review; Airframes civil 63% / defence 37%.",
+  "adj.fin_items: no adjusting items in finance costs/income in the period (note 4b: adjustments to PBT = adjustments to operating profit). Tax effect of adjusting items totals a credit of 46 (note 5); adj.tax_items sum -46 is consistent.",
+  "Net interest paid 62 (finance review) = interest on loans 55 + interest on leases 7 per note 11; net tax paid 9.",
+  "Dividend: interim 2.7p declared, totalling GBP34m, payable 25 September 2026, record date 14 August 2026.",
+  "Self-checks: all passed"
+ ]
+}

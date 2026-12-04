@@ -1,0 +1,38 @@
+{
+ "sourcing": {
+  "note": "Melrose Industries PLC is not an SEC registrant. EDGAR holds only ADR registration forms (Form F-6 / F-6EF / 424B3, CIK 1516535, 'Melrose Industries Plc/ADR'), a Form D (2018, GKN offer shares) and tender-offer schedules for Elster (2012, CIK 1553042) and Nortek (2016); both Schedules TO state 'Item 10. Financial Statements: Not applicable'. No EDGAR filing contains Melrose financial statements and there are no XBRL company facts. Per the user's instruction the UK equivalent of EDGAR is used: the FCA National Storage Mechanism (NSM), which holds the regulatory announcements (RNS) and annual financial reports.",
+  "nsm": "https://data.fca.org.uk/#/nsm/nationalstoragemechanism",
+  "lei": "213800RGNXXZY2M7TR85",
+  "edgar_ciks": ["0001516535", "0001553042"]
+ },
+ "price": {
+  "px": 535.0,
+  "note": "Share price 535p (London Stock Exchange, pence) provided by the user on 4-Dec-2026; not from a filing. Update to market."
+ },
+ "guidance_fy26": {
+  "src": "Half-year report 31-Jul-2026 and trading update 18-Nov-2026 (RNS via FCA NSM; not on EDGAR - unverified against EDGAR). Guidance excludes the Garden Grove incident and assumes GBP 1 = US$1.37.",
+  "url_h1": "https://data.fca.org.uk/artefacts/NSM/RNS/5a467631-6278-45e0-abf5-88cdf7784003.html",
+  "rev": [3950, 3850, 3750], "adj_op": [750, 725, 700],
+  "eng_rev": [1800, 1750, 1700], "air_rev": [2150, 2100, 2050],
+  "eng_op": [595, 580, 565], "air_op": [190, 180, 170], "corp": -35,
+  "vc": [380, 360, 340], "fcf": [200, 175, 150], "factoring_inflow": [50, 40, 30],
+  "sensitivity": "A 1 cent change in USD (EUR) moves adjusted operating profit by GBP 5m (GBP 1m) and gross debt by GBP 11m (GBP 2m).",
+  "targets_2029": "Five-year targets to 2029 (FY2024 results, restated in the FY2025 results, at GBP 1 = US$1.25): GBP 5bn revenue, GBP 1.2bn+ adjusted operating profit, GBP 600m free cash flow. Target leverage 1.5-2.0x."
+ },
+ "garden_grove": {
+  "src": "Trading update 18-Nov-2026, appendix 'Garden Grove financial impact' (GBP m at US$1.37); half-year report 31-Jul-2026. RNS via FCA NSM; not on EDGAR - unverified against EDGAR.",
+  "h1": {"rev": -16, "op": -9, "exceptional_pl": 13, "exceptional_cash": 5},
+  "fy26": {"rev": [-50, -52.5, -55], "op": [-40, -42.5, -45], "claims_pl": 73, "claims_cash": 7, "legal_pl": [45, 50], "legal_cash": [35, 40], "fines_pl": 18, "fines_cash": 0, "total_cash": [-70, -80]},
+  "text": "Thermal incident at one of three chemical tanks at the GKN Aerospace Garden Grove (California) transparencies site at the end of May 2026; site revenue GBP 136m in 2025 (Airframes). Approval to restart full operations 16-Nov-2026; phased return to normal output during the first part of 2027. Claims programme up to US$100m opened 27-Oct-2026; civil class actions in mediation; insurance position under review. The GBP 175m buyback programme (from 1-Apr-2026) is paused."
+ },
+ "period_facts": {
+  "H1-26": {"gg_rev": -16, "gg_op": -9, "src": "Half-year report 31-Jul-2026: Garden Grove reduced revenue by GBP 16m and adjusted operating profit by GBP 9m"}
+ },
+ "debt": {
+  "at_2026_06_30": "30-Jun-2026: bank facilities US$1,610m, EUR 755m and GBP 350m (term loan and revolving credit facilities); drawn GBP 1,732m, committed headroom GBP 484m; net debt GBP 1,530m (1.8x; covenant basis 1.9x vs 3.5x test); interest cover 7.2x (test 4.0x). Factoring GBP 387m (off balance sheet).",
+  "refinancing": "4-Nov-2026: new three-year multi-currency bank facilities of c.GBP 2.4bn across four facilities and nineteen banks (headroom +GBP 0.2bn; margin range reduced by 20-65bp; covenants unchanged). Trading update 18-Nov-2026 (RNS via FCA NSM; not on EDGAR)."
+ },
+ "buybacks": {
+  "text": "GBP 250m programme (1-Oct-2024 to 31-Mar-2026) completed: 9,416,570 shares bought in H1 2026 at an average 595p. GBP 175m programme from 1-Apr-2026: 2,375,743 shares at an average 500p (GBP 12m) to 30-Jun-2026, then paused (Garden Grove). Shares in issue excluding treasury 1,246m at 30-Jun-2026 (1,258m at 31-Dec-2025)."
+ }
+}
