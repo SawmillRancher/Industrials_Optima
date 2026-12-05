@@ -5,11 +5,12 @@ so far (TFI, Copart ×2, R&Y, HII, RBA, TDY, KRMN, MLM, VMC, RMS, CLH, WAB, XPO,
 CSGP, DHR, TMO, CTAS, STE, UBER, LECO ×2, BWXT, CW, ESAB, WWD). Section 5 holds the rules consolidated from every build.
 
 Use it with:
-- **Template workbook:** [`templates/MLM_Model.xlsx`](templates/MLM_Model.xlsx), the current MLM template (6-Oct-2026 version: reworked DCF, Bull-Base-Bear buyback rows).
+- **Template workbook:** [`templates/ESE_Model.xlsx`](templates/ESE_Model.xlsx), the current template (ESCO Technologies, 5-Dec-2026). It is the MLM layout plus a Model vs. Consensus section and four tabs: CAP DCF, Historical Valuation, Comps and Data Sources. [`templates/ESE_TEMPLATE_GUIDE.md`](templates/ESE_TEMPLATE_GUIDE.md) says how to adapt each of them. `templates/MLM_Model.xlsx` is kept only so the older kits still rebuild.
+- **Prompts:** [`prompts/BUILD_MODEL_PROMPT.md`](prompts/BUILD_MODEL_PROMPT.md) starts a build (Stage 1, here). [`prompts/BLOOMBERG_REFRESH_PROMPT.md`](prompts/BLOOMBERG_REFRESH_PROMPT.md) finishes it on a Bloomberg machine (Stage 2).
 - **Fill-in docs:** [`templates/NEW_MODEL_README_TEMPLATE.md`](templates/NEW_MODEL_README_TEMPLATE.md) and [`templates/EXTRACTION_SCHEMA_TEMPLATE.md`](templates/EXTRACTION_SCHEMA_TEMPLATE.md).
-- **QA tools:** [`tools/inspect_model.py`](tools/inspect_model.py) (formula errors and non-zero check rows), [`tools/cyc.py`](tools/cyc.py) (circular references) and [`tools/residue_scan.py`](tools/residue_scan.py) (leftover template-company text in values and comments).
+- **QA tools:** [`tools/inspect_model.py`](tools/inspect_model.py) (formula errors and non-zero check rows), [`tools/cyc.py`](tools/cyc.py) (circular references), [`tools/residue_scan.py`](tools/residue_scan.py) (leftover template-company text in values, formula text and comments), [`tools/xref_check.py`](tools/xref_check.py) (every cross-tab reference and the line it lands on) and [`tools/source_audit.py`](tools/source_audit.py) (every hard-coded historical number has a verified source-ledger row).
 - **Per-model lessons:** [`MODEL_LESSONS.md`](MODEL_LESSONS.md) records each model's specific nuances (basis, bridges, data quirks, deals, calibration, valuation) and reusable rules. Read the entries for the most similar companies before you start.
-- **Reference builds** (all in `models/`, indexed in [`README.md`](README.md)): STE (`ste_build`), DHR (`dhr_build`), ONON (`onon_build`), LOAR (`loar_build`) and WWD (`wwd_build`) are the most complete build kits. Copy the closest one and adapt it; don't start from a blank script.
+- **Reference builds** (all in `models/`, indexed in [`README.md`](README.md)): STE (`ste_build`), DHR (`dhr_build`), ONON (`onon_build`), LOAR (`loar_build`) and WWD (`wwd_build`) are the most complete build kits. Copy the closest one and adapt it; don't start from a blank script. These kits were written against the MLM template, so their template-row maps must be regenerated from the ESE template (Phase 4).
 
 ---
 
@@ -29,6 +30,7 @@ Each row is a change that is now part of the standard. The checklist in section 
 | TDY → MLM template | MLM and every build since | Unit-economics build (shipments × ASP, price / volume bridge, fall-through). Pending / closed acquisitions modelled as their own block with a PPA and synergies. Legacy segments kept as memo rows. Leverage-targeted buybacks. DuPont ROIC and RONTA. Modelling Notes column, CAGR columns and the scenario table on the right of the forecast. |
 | MLM build-kit process | WAB, ODFL, SAIA, LOAR, ONON, STE, DHR | Standard kit: `fw.py` (column map, archetype-row style cloning, row registry), `spec.py` / `spec2.py` (row specs), `build.py` (inputs, compute, scenario table, definition flags), `other_sheets.py` (rewire BBB / DCF / Charts, re-inject chart XML), `extract.py` / `normalize.py` / `check_data.py`, `inspect_model.py`, `cyc.py`. Columns re-based to the company's history (template column − N). `--snap` fills Bull/Bear snapshots; `--recalc` stores values. |
 | MLM template update (6-Oct-26) | ONON, DHR, CTAS, STE, LECO, ESAB | DCF: live valuation date, 5-year fade, implied ROIC / RONIC, target-IRR max entry price, WACC × g grid, reverse DCF, Mauboussin EV/NOPAT. Bull-Base-Bear: buyback rows (40–42). `DCF_old` dropped. View: frozen at C8, quarterly columns grouped and collapsed. Cached values stored so the file reads correctly in any viewer. |
+| ESE template (5-Dec-26) | ESE and every build since | Model vs. Consensus section (Bloomberg consensus by consolidated line and by reportable segment). CAP DCF tab (Mauboussin competitive-advantage-period DCF, reverse DCF, CAP scorecard). Historical Valuation tab (month-end multiples vs own history and vs an equal-weight index). Comps tab (peers named in the 10-K plus outside-the-box peers, calendarized). Data Sources tab. Two-stage build: SEC build here, Bloomberg refresh in Excel. Source-verification loop with a cell-level ledger and a Source Audit tab. |
 | Special cases | RMS, BC, ONON, CHRW, UBER, CTAS, DHR, STE | Non-SEC / IFRS / foreign-currency reporters (half-year columns, constant-currency + FX build). Deal pro forma tabs (CHRW RXO PF: S&U, PPA, synergies, accretion). Pending deals behind a toggle (CTAS UniFirst, UBER Delivery Hero). Hybrid recast basis around spin-offs (DHR). Non-calendar fiscal years (STE March, CTAS May). |
 
 ---
@@ -36,8 +38,13 @@ Each row is a change that is now part of the standard. The checklist in section 
 ## 2. Process overview
 
 ```
+Stage 1 (Claude Code, this repo; SEC EDGAR only):
 0 Scope ─► 1 Sources ─► 2 Extract ─► 3 Normalise & check data ─► 4 Lay out columns ─► 5 Build Model tab
-   ─► 6 Scenarios & calibration ─► 7 BBB / DCF / Charts ─► 8 Document ─► 9 QA ─► 10 Package & commit
+   ─► 6 Scenarios & calibration ─► 7 BBB / DCF / CAP DCF / Historical Valuation / Comps / Charts / Data Sources
+   ─► 8 Document ─► 9 QA ─► 9A Source-verification loop (repeat until a full pass is clean) ─► 10 Package & commit
+
+Stage 2 (Claude in Excel on a Bloomberg machine):
+11 Bloomberg refresh: segment IDs, consensus, valuation history, comps, share price, Data Sources
 ```
 
 Rules that apply at every step:
@@ -46,6 +53,8 @@ Rules that apply at every step:
 - **Every historical input is blue and traceable** to a URL in the data JSON, a cell comment, or the notes column.
 - **Every forecast cell is a formula.** No template-company hardcodes survive.
 - **Every reconciliation has a check row that reads 0** in every period the company published the measure.
+- **Bloomberg never feeds a historical cell on the Model tab.** It supplies consensus, prices, multiples and peer data only, as live formulas, and each pull is logged on the Data Sources tab.
+- **A number is not done until it has been checked against the filing by someone who did not extract it** (Phase 9A).
 
 ---
 
@@ -62,7 +71,9 @@ Copy this section into the new model's PR description or working notes and tick 
 - [ ] List reportable segments and every segment recast, spin-off, discontinued operation and major acquisition since the start of history.
 - [ ] List stock splits and share-class structures (ONON Class A + B/10; HEI's seven 5-for-4 splits; CTAS 4-for-1).
 - [ ] List pending or recently closed deals that need their own block (PPA, financing, synergies, toggle).
-- [ ] Choose the closest reference build kit and copy its scripts into `models/<ticker>_build/`. Copy `templates/MLM_Model.xlsx` in next to them.
+- [ ] Record the Bloomberg security (`<TICKER> <exchange code> Equity`), the benchmark index for relative performance and the equal-weight index for relative valuation (defaults `SPX Index`, `SPRCEWUP Index`; home-market indices for non-US companies).
+- [ ] Record the headline profit measure the company guides to and analysts forecast (adjusted EBIT, adjusted EBITDA, adjusted operating income). It sets the consensus rows, the Historical Valuation EV multiple and the Comps profit columns.
+- [ ] Choose the closest reference build kit and copy its scripts into `models/<ticker>_build/`. Copy `templates/ESE_Model.xlsx` in next to them and read `templates/ESE_TEMPLATE_GUIDE.md`.
 - [ ] Get the share price from the user, or the latest observable close, and record its date.
 - [ ] Create or check out the working branch.
 
@@ -73,11 +84,13 @@ Copy this section into the new model's PR description or working notes and tick 
 - [ ] Download the XBRL company facts JSON (`data.sec.gov/api/xbrl/companyfacts/CIK##########.json`) for cross-checks and for items releases omit (D&A, SBC, deferred tax, shares outstanding, DPS).
 - [ ] Collect the latest guidance / outlook (release text, mid-quarter updates such as ODFL's Item 7.01, investor-day targets). Note anything that is not verifiable from EDGAR (for example call transcripts) as unverified.
 - [ ] For acquired or pending targets, collect the target's own filings (Masimo for DHR, UniFirst for CTAS, RXO for CHRW).
+- [ ] For the Comps tab and the CAP scorecard, collect the "Competition" text from Item 1 of the last three 10-Ks (per segment where given), the latest proxy statement's compensation peer group, and the performance-graph peer index from Item 5.
+- [ ] Record the accession number and URL of every filing used. The source ledger needs them per cell.
 
 ### Phase 2 — Extraction (per period)
 - [ ] Write `EXTRACTION_SCHEMA` for the company from `templates/EXTRACTION_SCHEMA_TEMPLATE.md`: sections `is`, `seg`, `ngaap`, `cf`, `bs`, `py`, `extra`, `notes`, plus company keys (volumes, KPIs, backlog, organic growth).
 - [ ] Use one JSON per period: `data/<period>.json` with keys like `2008`, `Q1-13`, `Q4-25`, `H1-26`, `9M-25`.
-- [ ] Every record carries `sources` (URLs) and `notes`.
+- [ ] Every record carries `sources` (URLs) and `notes`. Every extracted value also keeps where it came from (accession number, document URL, statement or table, line label and column header as printed), so the source ledger in Phase 9A can be generated rather than reconstructed.
 - [ ] Units: USD (or reporting currency) millions to one decimal as published; shares in millions; per-share as published; percentages as numbers.
 - [ ] Signs: costs positive; two-sided items signed by their effect on income; cash flow as presented.
 - [ ] Null vs zero: "—" = 0.0; a line not presented = null (omit the key). Never fill a gap with an estimate.
@@ -110,7 +123,10 @@ Copy this section into the new model's PR description or working notes and tick 
 - [ ] Cross-check sales, OI, NI, EPS, CFO and total assets against XBRL company facts.
 
 ### Phase 4 — Workbook layout (Model tab)
-- [ ] Start from `templates/MLM_Model.xlsx`. Clear the Model sheet values, comments, outline levels and data validations, but keep styles. Drop `DCF_old`.
+- [ ] Start from `templates/ESE_Model.xlsx`. Clear the Model sheet values, comments, outline levels and data validations, but keep styles.
+- [ ] Regenerate the template-row map from the ESE template: `python3 models/tools/xref_check.py models/templates/ESE_Model.xlsx --to Model` lists every Model row that another tab reads (69 rows across Bull-Base-Bear, DCF, CAP DCF, Comps and Charts). Each one needs a target row in the new layout.
+- [ ] Remove the template company's own blocks unless the new company has the same situation: the Megger acquisition rows (build, PPA, consideration shares, synergies, pro forma leverage), the Technical Packaging legacy segment, the entered-orders and backlog rows (keep them only for a company that publishes orders and backlog), and CAP DCF section 6d.
+- [ ] Clear the cached Bloomberg values the template carries as constants (the `BDH` spill ranges on Historical Valuation and Comps; guide section 1).
 - [ ] Columns (template default): C–I FY2006–12 annual | J… quarterly Q1–Q4 + FY subtotal per year | current-year actual quarters | QnE estimate quarters | current-year E | 4–5 scenario years | **Modelling Notes** | spacer | CAGR columns (5Y fwd, 5Y, 10Y, full history) | spacer | **scenario input table** (label, Bull, Base, Bear, note).
 - [ ] Re-base the column map in `fw.py` for the company's history. Right-of-forecast blocks keep template order (template column − shift); assert the key column letters.
 - [ ] Each column carries kind (A / Q / QE / E / AE), `prior` (same period last year) and `prevq`. Formulas use these, never hard-coded letters.
@@ -147,6 +163,12 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
    - [ ] Follow the **definition in force in each period**. Flag changes in the definition row (red text, in the column where they take effect) with cell comments quoting the company wording. Add a current-definition memo series when the definition changed (TDY, LOAR) and drive valuation off it.
    - [ ] Where only per-share reconciliations exist, $m = EPS × diluted shares, with a labelled rounding line.
    - [ ] Basis-difference lines (disc ops / NCI / pre-ASU) are explicit, never buried.
+   - [ ] **Model vs. Consensus** section, directly after the adjusted-EPS bridge (guide section 2):
+     - [ ] Period-code rows for every forecast column; Bloomberg security in the notes column.
+     - [ ] Consolidated block: revenue, the headline profit measure and adjusted EPS, each as model / consensus / Δ / Δ %, plus growth and margin with Δ in pp.
+     - [ ] One block per current reportable segment as the company reports them: segment revenue, segment profit and margin. Segment ID cells hold `SEG_ID_PENDING Segment` until Stage 2. A single-segment company uses its disclosed revenue streams, or omits the blocks with a note.
+     - [ ] Every Δ formula is guarded with `ISNUMBER`, so `n/a` consensus never produces an error.
+     - [ ] On a rebuild, write back the segment IDs stored in `manual_items.json` from the last Stage 2 instead of the placeholder.
 9. [ ] **Growth & margins** block (y/y, margins, incremental margins, opex %).
 10. [ ] **Cash flow statement:**
     - [ ] Quarters derived from YTD; "Other … (derived)" rows absorb residuals so subtotals tie.
@@ -179,8 +201,8 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
   - [ ] No guidance (ODFL, RMS): anchor on mid-quarter updates or historical seasonality (best / average / worst by scenario) as formulas on the history.
 - [ ] Out-years (E+1 … E+4) are driven only by the scenario table. The LT targets used for Base are shown against the model as info rows (ONON Investor Day).
 
-### Phase 7 — Bull-Base-Bear, DCF and Charts tabs
-- [ ] Rewire every `Model!` reference through a template-row → new-row map (`other_sheets.py` `MAP` / `CMAP`). Never leave a reference to an MLM row number.
+### Phase 7 — Bull-Base-Bear, DCF, CAP DCF, Historical Valuation, Comps, Charts and Data Sources tabs
+- [ ] Rewire every `Model!` reference on every tab through a template-row → new-row map (`other_sheets.py` `MAP` / `CMAP`). Never leave a reference to a template row number. Afterwards `xref_check.py <new file>` must show 0 EMPTY targets, and every target label must be the line the formula means.
 - [ ] **Bull-Base-Bear:**
   - [ ] Live panel (current switch): revenue, KPI growth, Adj. EBITDA, GAAP OI, adjusted NI, FDSO, adjusted EPS, assumed P/E → price target / upside / IRR, FCF, net debt / leverage, buyback rows, ROIC / RONTA, implied EV.
   - [ ] Bull and Bear **value snapshots**, filled by rebuilding with the switch on each case, recalculating, and pasting the values (`build.py --snap`). P/E rows stay panel-specific inputs.
@@ -193,12 +215,27 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
   - [ ] WACC × g sensitivity, reverse DCF instructions, Mauboussin EV/NOPAT with company-specific rationale.
   - [ ] Opening invested capital includes deal consideration for acquisitions closing in the forecast.
   - [ ] Basis choices stated (e.g. ONON rent-as-opex: UFCF after lease principal, leases excluded from net debt; currency of the risk-free rate).
+- [ ] **CAP DCF** (guide section 3):
+  - [ ] Section 1 links (price, diluted shares, net debt, WACC from the DCF tab) and valuation date at the last actual fiscal year end.
+  - [ ] History block re-ranged to the company's annual history; base-rate formulas and their captions regenerated.
+  - [ ] CAP-phase inputs (growth, margin, cash tax rate, incremental investment rate) set against the company's own base rates, with the reasoning in column E.
+  - [ ] CAP scorecard rewritten for the company: scores and rationale for rate of industry change, each barrier to entry and rivalry, with 10-K evidence. Mauboussin benchmark table 6a kept as is.
+  - [ ] Section 6d (deal value at risk) only if a material deal is pending or just closed.
+  - [ ] Same NOPAT basis as the DCF tab and the DuPont block (5.7).
+- [ ] **Historical Valuation** (guide section 4): security, date range, index, EV / EBIT or EV / EBITDA basis; derived columns, statistics and the eight chart series re-ranged to the data rows; titles regenerated; template data cleared.
+- [ ] **Comps** (guide section 5):
+  - [ ] Peers chosen in the order: named in the 10-K "Competition" text and the proxy peer group → screened for listing, coverage and business mix → outside-the-box peers on business model and on growth / returns, backed by a five-metric table from the candidates' own filings.
+  - [ ] 6–10 peers in 2–3 groups that follow the company's segments (or "Direct competitors" / "Business-model peers").
+  - [ ] `Selection basis` column filled for every peer, with the filing quote for named competitors; note listing the names considered and dropped.
+  - [ ] Rows inserted or deleted consistently in the presentation table, data block and P/E history; medians, means, rank and lookup ranges re-ranged; year headers and period overrides regenerated.
+  - [ ] Target row wired to the Model (active scenario) for fundamentals and to Bloomberg for price only.
+- [ ] **Data Sources** (guide section 6): one row per Bloomberg pull with the actual ranges and formula text, "Run at" = `pending Bloomberg refresh`; a row for any other non-SEC source.
 - [ ] **Charts:** retitle; re-range to the company's years; re-inject the template chart XML after saving (openpyxl drops combo charts), removing cached values so Excel redraws. Intentional `#N/A` (years with no BS / CF) is documented.
 - [ ] **Deal tabs** where needed (CHRW `RXO PF`): consideration, sources & uses, PPA, standalone target, synergies and costs to achieve, pro forma P&L / shares / leverage, accretion / dilution on the company's deal definition, cross-checks to company deal metrics, sensitivity grid.
 - [ ] **Optional LBO tab** (R&Y): toggles (leverage, rates, fees, amortization, sweep, entry / exit multiples), S&U = 0 check, interest on beginning debt, MOIC / IRR (closed form plus live `=IRR`), entry × exit grids.
 
 ### Phase 8 — Documentation inside the workbook
-- [ ] Remove every trace of the template company: header rows, labels, Modelling Notes, cell comments, scenario-table notes, DCF rationale text, chart titles, BBB title, and the comment author name.
+- [ ] Remove every trace of the template company: header rows, labels, Modelling Notes, cell comments, scenario-table notes, DCF rationale text, chart titles, BBB title, and the comment author name. On the new tabs this also means the CAP DCF captions built by formula, the scorecard rationale, the Historical Valuation and Comps titles and notes, Bloomberg tickers and segment IDs, and the Data Sources rows.
 - [ ] Modelling Notes column: a "— modelling logic" header note on every section, and a forecast-logic note on every driver row.
 - [ ] Source notes as cell comments on row labels (or on the specific cells: recast periods, corrections, definition changes).
 - [ ] Definition-flag rows filled in for every bridge.
@@ -207,9 +244,10 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
 ### Phase 9 — QA and validation
 - [ ] `python3 build.py --snap [--recalc]` runs end to end from committed data.
 - [ ] Recalculate with LibreOffice Calc (`libreoffice-calc`; `libreoffice-core` alone cannot open .xlsx) using the xlsx skill's `recalc.py` (`XLSX_RECALC` / `RECALC_SCRIPT`).
-- [ ] `python3 models/tools/inspect_model.py <recalculated.xlsx>` reports **0 error cells and 0 non-zero check rows** (the DuPont row is skipped by design).
+- [ ] `python3 models/tools/inspect_model.py <recalculated.xlsx>` reports **0 error cells and 0 non-zero check rows** (the DuPont row is skipped by design). Errors on Historical Valuation and Comps are listed as `BBG-PENDING` and are expected until Stage 2; an error on any other tab fails.
+- [ ] `python3 models/tools/xref_check.py <file>` reports **0 EMPTY targets and 0 #REF! formulas**. Read the list: each reference must land on the intended line.
 - [ ] `python3 models/tools/cyc.py <file>` reports **0 cycles**.
-- [ ] `python3 models/tools/residue_scan.py <file> --extra <kit-source ticker> <its share price>` reports **0 residue hits**. It scans every sheet's values and cell comments, including Bull-Base-Bear N26 / P40 and the DCF rationale. Use `--allow` only for tokens that are legitimately the new company's (its own name, its industry terms). Comment authors should all be the new build.
+- [ ] `python3 models/tools/residue_scan.py <file> --extra <kit-source ticker> <its share price>` reports **0 residue hits**. It scans every sheet's values, formula text and cell comments, including Bull-Base-Bear N26 / P40, the DCF rationale and the new tabs. Use `--allow` only for tokens that are legitimately the new company's (its own name, its industry terms, a template peer that really is one of its peers). Comment authors should all be the new build.
 - [ ] Every check-row label states its tolerance where the source rounds (e.g. "(should be 0; ±0.02)").
 - [ ] Flip the switch to Bull and Bear: still 0 errors, the BS still balances, and the results are ordered Bull > Base > Bear on revenue / EPS / price target.
 - [ ] Spot-check against the source: three random historical cells per statement; latest quarter's revenue, OI, NI, EPS, CFO, cash and total assets; published adjusted EPS and EBITDA.
@@ -218,14 +256,57 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
 - [ ] Store cached values in the final file (inject the recalculated values, or ship the recalculated copy) and set `fullCalcOnLoad`.
 - [ ] Open the file at least once in a viewer: grouping collapsed, freeze panes, charts render, no `#REF!`.
 
+### Phase 9A — Source-verification loop
+Purpose: prove that every historical number in the model is the number the company filed. The loop repeats until one complete pass finds nothing to correct.
+
+**Scope.** Every hard-coded numeric cell in the historical columns of the Model tab (`source_audit.py --skeleton` lists them; expect several thousand). Also: guidance and long-term targets used for calibration, debt maturities and coupons, PPA inputs, the share count and share price, and split factors. Bloomberg data is outside this loop; it is logged on the Data Sources tab and checked in Stage 2.
+
+**Ledger.** `models/<ticker>_build/audit/source_ledger.csv`, one row per cell, generated from the data JSON and the cell map: value, source type, accession number, sec.gov URL, locator (statement or table, line label and column header as printed), derivation for computed values, tier results, pass number, status. The column list is in the `source_audit.py` docstring.
+
+**One pass = four tiers:**
+- [ ] **Tier 1, mechanical (all cells).** Workbook value = data JSON value = ledger value. Where an XBRL tag exists, compare with company facts: the earliest-filed fact for as-originally-reported cells, the fact from the recasting filing for recast cells. Units, sign and period length (three months vs year-to-date) are checked here.
+- [ ] **Tier 2, blind re-extraction (all SEC-sourced cells in pass 1).** Independent verifier agents receive the ledger rows **without the value column**, grouped by filing, and read each number again from the primary document on EDGAR. A script compares their values with the ledger. Verifiers do not see the model, the data JSON or the extractor's notes, and a verifier never checks periods it extracted.
+- [ ] **Tier 3, arithmetic and tie-outs.** `check_data.py`, every check row in the workbook, Σ quarters = FY, segment sums, bridge totals against published adjusted figures, cash and balance-sheet ties, and each derived cell recomputed from its stated derivation.
+- [ ] **Tier 4, document cross-checks.** Latest quarter and latest year against both the earnings release (8-K Ex. 99.1) and the 10-Q / 10-K. Prior-year comparatives in the newest filing against the figures stored for those periods, with every difference explained as a recast or restatement on the basis policy.
+
+**Resolving a mismatch:**
+- [ ] Open the filing and decide from the document, never from the model or from which value "looks right".
+- [ ] Classify it: transcription, wrong column or period, sign, units, YTD vs discrete, basis (recast vs original), restatement, company typo, rounding within tolerance, or verifier error.
+- [ ] Correct the data JSON or `manual_items.json` (never the workbook by hand), then rebuild and recalculate.
+- [ ] A real difference that should stay (a company typo proven by arithmetic, a release issued before a restatement) becomes an `exception` with the evidence in the note.
+
+**Repeat:**
+- [ ] After corrections, run the next pass. Tier 1, 3 and 4 run on everything again. Tier 2 re-reads every corrected cell, every cell from the same statement and period as a corrected cell, every cell derived from one, and a fresh random 10% of the untouched cells, by a verifier that has not seen them before.
+- [ ] If a pass finds an error pattern (for example, one release read from the wrong column), re-extract every cell that shares the pattern instead of sampling.
+- [ ] **Stop when a full pass ends with 0 new mismatches, `source_audit.py <file> <ledger> --pass N` exits 0, and all Phase 9 gates still pass.** Do not stop after a pass that made corrections; the corrected state has to survive a pass.
+- [ ] Cap at 5 passes. If the loop has not converged, stop and report the open items; do not ship with unexplained differences marked as verified.
+
+**Record:**
+- [ ] `audit/pass_log.md` in the kit: per pass, cells in scope, cells checked per tier, mismatches, corrections (old → new, cause, filing), exceptions.
+- [ ] **Source Audit tab** in the workbook, last tab (guide section 7): coverage, pass log, corrections, exceptions, non-SEC and assumption cells, filings used, result.
+- [ ] Historical cells that are assumptions or non-SEC are listed by `source_audit.py` for review. Each needs a reason, and the workbook label or comment must say "assumption" or name the source.
+
 ### Phase 10 — Package and commit
 - [ ] Output `models/<TICKER>_Model.xlsx`.
 - [ ] Build kit `models/<ticker>_build/`: scripts, `filings.csv`, `data/*.json` (committed), `manual_items.json`, the template copy, and `README.md` from `templates/NEW_MODEL_README_TEMPLATE.md` (columns, basis, structure, bridges, sources, rebuild, validate, files).
 - [ ] Don't commit raw filings (~200 MB), scratch Bull/Bear files or caches. Check `.gitignore`.
+- [ ] Commit the audit trail with the kit: `audit/source_ledger.csv` and `audit/pass_log.md`.
 - [ ] Add a row to `models/README.md` (ticker, company, template, workbook, build kit and rebuild command).
 - [ ] Add the model's entry to `models/MODEL_LESSONS.md` in the standard format (coverage and basis, operating build, bridges, data quirks, deals, calibration, BS / cash / capital, valuation, reusable lessons). Promote any general lesson to this playbook.
 - [ ] Commit message: `Add <Company> (<TICKER>) 3-statement model built on the MLM template`, with a body covering the build, bridges and checks, history and sources, calibration and scenarios, deal blocks, and the share price and date.
 - [ ] Push to the working branch. Open a PR only if asked.
+- [ ] Final report to the user: gates and results, the verification loop (passes, corrections, exceptions), the peer set with the basis for each name and the names dropped, the share price and its source, everything flagged as an assumption, and the Stage 2 hand-off list (segments needing IDs, non-USD or dual-class peers, the Bloomberg security and indices used).
+
+### Phase 11 — Bloomberg refresh (Stage 2, in Excel on a Bloomberg machine)
+Run with [`prompts/BLOOMBERG_REFRESH_PROMPT.md`](prompts/BLOOMBERG_REFRESH_PROMPT.md). Stage 2 never edits a historical cell on the Model tab.
+- [ ] Refresh the workbook; set the Comps as-of date and the Historical Valuation end date.
+- [ ] Find the Bloomberg segment ID for each reportable segment and replace every `SEG_ID_PENDING`. Confirm each ID's name matches the company's segment.
+- [ ] Consensus section: every field returns data on the intended basis (adjusted vs GAAP; EBIT before or after acquisition amortization); compare annual consensus with the sum of the quarters; write what was found in the notes column.
+- [ ] Historical Valuation: review NTM vs LTM coverage and the basis chosen, set the outlier filter from the data, extend the formula rows to the last data row, check the eight charts.
+- [ ] Comps: every peer returns consensus; fix dual-class P/E securities and non-USD peers; explain every blank in the notes; suggest a replacement for a peer with no coverage.
+- [ ] Update the Model share price to the Bloomberg close, with the date in the note, and remove the "update to market" flag.
+- [ ] Fill in the Data Sources rows (run time, row counts, changes, gaps).
+- [ ] `inspect_model.py <file> --strict`: only `#N/A` in chart helper columns or where Bloomberg has no data. List Bloomberg-vs-model differences in historical figures for information; do not change the model to match.
 
 ---
 
@@ -241,6 +322,8 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
 | CF | CFO + CFI + CFF (+ FX) = Δcash; beginning + Δ = ending |
 | BS | TA − TL&E = 0 (all columns); TA vs reported; BS cash vs CF ending cash |
 | Schedules | PPA: assets − liabilities − consideration = 0; S&U = 0 (deal / LBO tabs) |
+| CAP DCF | Value at CAP = 0 equals NOPAT(year 1) ÷ WACC less claims, per share; explicit-year sales and NOPAT equal the DCF tab's |
+| Sources | `source_audit.py`: 0 problems; Source Audit tab agrees with the ledger |
 
 ### 4.2 Adapting the template by company type
 | Situation | Precedent | Adaptation |
@@ -272,6 +355,11 @@ Build each section with history as blue inputs, forecast as formulas, and a chec
 - Saving with openpyxl drops chart formatting. Re-inject the template chart XML after every save.
 - Files without cached values look blank in viewers. Store calculated values.
 - `libreoffice-core` cannot open .xlsx; install `libreoffice-calc`.
+- Cached Bloomberg values from the template left in a new build (`BDH` spill ranges hold the template company's history as constants). Clear them.
+- Pasting Bloomberg numbers as values, or writing the formulas without the `_xll.` prefix. They must stay live formulas.
+- Typing cell addresses into notes and the Data Sources tab. They go stale as soon as a row is inserted; generate them from the built workbook.
+- Changing the peer count on Comps in only one of its three blocks (presentation table, data block, P/E history).
+- Marking a number verified because the extractor re-read its own work. Tier 2 is done blind, by a different agent.
 
 ---
 
