@@ -1,6 +1,6 @@
 # Model lessons: per-model nuances
 
-This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 33 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
+This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). The playbook gives the standard process. This file records what each of the 34 models built so far had to handle that the standard doesn't cover: basis choices, bridge definitions, data quirks, deal blocks, calibration tricks and valuation choices, plus the reusable rule behind each one. The general rules drawn from these entries are in section 5 of the playbook.
 
 **How to use it:** before you build, find the two or three models most like the new company in the finder below and read their entries in full. Each entry links its lessons to playbook phases through the tags [sources] [extraction] [basis] [build] [bridges] [calibration] [BS/CF] [valuation] [QA] [tooling].
 
@@ -17,8 +17,8 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
 | Volume × price unit economics | MLM, VMC (tons × ASP), ODFL, SAIA (tons × rev/cwt), XPO, CHRW (shipments × AGP), RBA (GTV × take rate), UBER (gross bookings × take rate) |
 | Backlog, book-to-bill and government contracts | BWXT, HII, CW, WAB |
 | Serial acquirer (M&A lever, acquired vs organic) | HEI, LOAR, TDY, WCN, CSGP |
-| Large pending or just-closed deal | DHR (Masimo, StatLab), CTAS (UniFirst), CHRW (RXO pro forma tab), MLM (LNA), CSGP (Zonda), UBER (Delivery Hero), ESAB (Eddyfi), TMO |
-| Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM |
+| Large pending or just-closed deal | DHR (Masimo, StatLab), CTAS (UniFirst), CHRW (RXO pro forma tab), MLM (LNA), CSGP (Zonda), UBER (Delivery Hero), ESAB (Eddyfi), TMO, EFX (Círculo de Crédito, undisclosed revenue) |
+| Spin-offs, discontinued operations, recast history | DHR, STE, BWXT, XPO, ESAB (spin-co carve-out), MLM, EFX (segment re-presentations) |
 | Adjusted-measure definition changed over time | TDY, LOAR, RBA, MLM, VMC, CPRT, LECO |
 | Company publishes no non-GAAP measures or no guidance | ODFL, HEI, BC, RMS, DHR (EBITDA), STE (EBITDA) |
 | Operating-ratio guidance (trucking / LTL) | SAIA, ODFL, XPO, TFII |
@@ -573,6 +573,32 @@ This is the companion to [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md). T
   - [sources] With no market feed, use a dated Form 4 price.
   - [valuation] Use the company's assumed non-GAAP tax rate for NOPAT when the GAAP ETR is distorted.
   - [deals] Estimated PPAs carry a "replace with 10-Q" note and a pro forma EBITDA memo for leverage.
+
+### EFX — Equifax (ESE template via WWD kit; first build with the ESE tabs and the source-verification loop; US GAAP / USD m / Dec FY)
+- **Coverage & basis:** FY2006–12 annual, Q1/13–Q3/26 quarterly, Q4/26E and 2026E–2031E forecast (CIK 33185). As originally reported in each release, with the 10-Q / 10-K figure where a filing statement differs (Q3 2013, FY2016 cash flow, FY2023 balance sheet). 2009 and 2012 income statements are the re-presented comparatives (discontinued operations); Q1–Q3 2020 are revised for mark-to-market pension accounting. Because the fiscal year is the calendar year and history starts in 2006, the columns up to the current-year total have the template's own letters; only the columns right of it shift (template − 4).
+- **Operating build:** revenue by segment and business line (Workforce Solutions: Verification / Employer Services; USIS: Online Information Solutions / Financial Marketing Services; International by region) × the company's segment adjusted EBITDA margin (Reconciliation C, from 2016), plus general corporate expense as a % of revenue. Reported, local-currency and organic local-currency growth of total revenue are published whole percentages and are shown as printed. Segment structures changed in 2009, 2012, 2014–15 and 2021; a year moves to the next structure only when every quarter of it was re-presented, and older structures stay as memo rows.
+- **Bridges & definitions:** adjusted EBITDA (headline measure; published from 2015) from net income; segment operating income to segment adjusted EBITDA; adjusted EPS, where acquisition amortization is added back pre-tax with a separate tax line from 2017 (net of tax before). Adjusting items are grouped by category with the company's captions in cell comments. Adjusted net income for the year is computed by the company on full-year figures, so Σ quarters differs by up to $0.5m (2021, 2023).
+- **Data quirks & corrections:**
+  - The Q4-13 and Q3/Q4-19 Q&A revenue tables show adjusted revenue; GAAP revenue by line comes from the reconciliation table (or adds back the printed adjusting item).
+  - Q3 2013: the 10-Q carries $7.7m more amortization than the release; the 10-Q wins and the segment follows.
+  - Q1–Q3 2014 (Q1-15 structure) do not add up to FY2014 (Q4-15 structure): a documented check exception, not a plug.
+  - A blank cell is dropped by the HTML-to-text step, so a row can print fewer cells than the header has columns; the parser checks row length before reading a column (Q3-16 reconciliation B).
+  - No published figure is overridden. check_data runs 1,423 checks; 1,328 XBRL comparisons leave 18 differences, all re-presented periods.
+- **Deals & special blocks:** Círculo de Crédito (Mexico; $750m enterprise value, signing July 2026, closing expected Q4 2026) closes at 31-Dec-2026 in the model on commercial paper. Its revenue is undisclosed, so the deal uses a flagged 6.0x EV / sales assumption. Future M&A lever of $300m a year.
+- **Calibration & scenarios:** Q4/26E only. The revenue Δ is solved to the guided FY revenue end-point and the segment-margin Δ to guided adjusted EPS (high / mid / low by scenario). The company gave an adjusted EBITDA midpoint only in February, so it is an information row. Scenario Δs: growth +2 / −4 pts, margins +1 / −2 pts, M&A +$200m / −$300m.
+- **Balance sheet, cash & capital:** senior notes refinanced at maturity, commercial paper is the balancing item above $200m minimum cash with a memo against the $2.0bn programme, buybacks to a net debt / adjusted EBITDA target (2.5x → 2.0x). Purchased-intangible amortization follows the 10-Q schedule; redeemable noncontrolling interests (Brazil) are carried and deducted in valuation.
+- **Valuation:** $182.00, user-provided (8-Dec-2026). DCF from the 2026E base year with NOPAT before acquisition amortization. CAP DCF scorecard rebuilt for a data-network business. Historical Valuation on EV / EBITDA. Comps: TransUnion, Experian, FICO (credit data and scoring); Verisk, Moody's, S&P Global, MSCI (information services); ADP, Paychex (payroll and HR data, for Workforce Solutions). Dropped: Dun & Bradstreet (taken private), LexisNexis Risk and the proxy peers without a data-network model.
+- **Source verification:** 6,841 hard-coded historical cells rest on 6,491 filing figures in 70 filings. Sixteen verifier agents re-read all of them blind; one difference (a blank cell reported as null; the table total proves nil) and no corrections. Pass 2 re-read a 12.6% random sample with fresh verifiers.
+- **Reusable lessons:**
+  - [extraction] Parse releases by script into table records that keep the caption, column header and every numeric cell; map to model keys in a separate step. The provenance then generates the ledger, and re-extraction is a rerun.
+  - [extraction] Keep the printed value and the occurrence number of a repeated caption in each provenance record, and give every figure behind a derived cell its own record, so the blind re-read covers derived cells too.
+  - [QA] Compare every release statement with the 10-Q / 10-K by script (the filing wins) rather than only the latest period; it found three periods a sample would have missed.
+  - [QA] Blind verifiers work well per filing with a task file of (table, caption, occurrence, column) and no values; tell them how blank cells, dashes, dangling parentheses and in-caption figures are to be reported, or those become false differences.
+  - [basis] Recast a year to a new segment structure only when every quarter was re-presented; otherwise keep the old structure and document the break.
+  - [tooling] The XBRL company-facts URL needs the 10-digit zero-padded CIK.
+  - [tooling] For a December-FYE company with history from 2006 the ESE template's actual columns map one to one; assert the letters and shift only the columns right of the current-year total.
+  - [tooling] Re-lay the Comps tab from a row plan (group header, peers, statistics) and translate same-sheet references through the row map; split cross-sheet references out first, or `Model!$CA$497` is treated as a Comps address.
+  - [tooling] When re-injecting template chart XML, match charts by the cell references in their series formulas, not by position, and accept both `<c:f>` and `<f>` tags.
 
 ### RBA — RB Global / Ritchie Bros. (HII template → RBA framework, US GAAP 2015+ / USD millions / FY Dec)
 - **Coverage & basis:** FY2006–12 annual, Q1/13–Q2/26 (CIK 0001046102). The filings change over time:

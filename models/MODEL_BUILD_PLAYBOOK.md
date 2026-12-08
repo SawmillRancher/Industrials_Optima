@@ -281,6 +281,13 @@ Purpose: prove that every historical number in the model is the number the compa
 - [ ] **Stop when a full pass ends with 0 new mismatches, `source_audit.py <file> <ledger> --pass N` exits 0, and all Phase 9 gates still pass.** Do not stop after a pass that made corrections; the corrected state has to survive a pass.
 - [ ] Cap at 5 passes. If the loop has not converged, stop and report the open items; do not ship with unexplained differences marked as verified.
 
+**What worked (EFX):**
+- Generate the Tier-2 task files from the provenance, one per filing: table, caption, occurrence, column description and position, no values. Group filings into batches of about 400–450 figures per verifier.
+- Tell verifiers how to report blank cells (null, "blank cell"), dashes (0), dangling parentheses (negative), figures printed inside a caption, and what to do when the column text and the position disagree (follow the text and say so). Otherwise these come back as false differences.
+- Compare every release statement with the 10-Q / 10-K by script for all periods (Tier 4), not only the latest; the filing wins and the ledger cites it.
+- Verify the forecast-driving filing inputs (guidance, debt table, maturities, amortization schedule, dividend, deal terms, share count) with a separate blind question list.
+- Later passes may draw the 10% sample as whole filings chosen at random (record the seed), which keeps each verifier on a few documents.
+
 **Record:**
 - [ ] `audit/pass_log.md` in the kit: per pass, cells in scope, cells checked per tier, mismatches, corrections (old → new, cause, filing), exceptions.
 - [ ] **Source Audit tab** in the workbook, last tab (guide section 7): coverage, pass log, corrections, exceptions, non-SEC and assumption cells, filings used, result.
@@ -343,6 +350,9 @@ Run with [`prompts/BLOOMBERG_REFRESH_PROMPT.md`](prompts/BLOOMBERG_REFRESH_PROMP
 | Private company | R&Y | Compilation statements; implied CF from BS changes; LBO tab |
 
 ### 4.3 Pitfalls that have bitten before
+- **Comps re-layout:** when the peer groups change size, rebuild the tab from a row plan and translate same-sheet references through the row map. Split cross-sheet references (`Model!$CA$497`) out before translating, or they are treated as Comps addresses. Re-range the conditional formats. [EFX]
+- **Chart re-injection:** match template charts to sheets by the cell references in their series formulas, and accept both `<c:f>` and `<f>` tags; openpyxl rewrites the prefix. [EFX]
+- **ESE template column identity:** for a December-FYE company with history from 2006, the columns up to the current-year total have the template's letters. Assert them and shift only the columns to the right. [EFX]
 - Template-company constants left in forecast formulas or notes (Moog `888`, MLM LNA rows, MLM-specific DCF text).
 - Writing to the wrong columns (4-digit vs 2-digit year index), so the data is invisible in the period columns.
 - Template SUMs over rows the new company doesn't populate (equity bridge = 0, ratios off the empty adjusted block). Repoint or clear them.
@@ -363,7 +373,7 @@ Run with [`prompts/BLOOMBERG_REFRESH_PROMPT.md`](prompts/BLOOMBERG_REFRESH_PROMP
 
 ---
 
-## 5. Lessons from all 33 builds
+## 5. Lessons from all 34 builds
 
 These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`](MODEL_LESSONS.md). Each was found independently in one or more builds; the models that taught it are in brackets. They extend the checklist in section 3, and where the two disagree, this section wins.
 
@@ -371,6 +381,10 @@ These rules were consolidated from the per-model entries in [`MODEL_LESSONS.md`]
 - **Share price fallback.** With market sites blocked and no price from the user, use the latest SEC-filed price: the 10-Q Part II Item 2 average repurchase price, or a Form 4 transaction / withholding price. Cite the form and date, and flag "update to market". Don't use unverifiable web quotes. [WWD, BWXT, MLM, CLH, WAB, CSGP, CTAS, UBER]
 - **XBRL can be wrong, not just incomplete.** Facts tagged 0, tags retired mid-history into a combined concept, and sign flips all occur. Tie every XBRL-sourced fact to the face statement before using it as a primary input. For as-originally-reported checks, use the earliest-filed fact, and compare absolute values where the tag's sign convention changed. [TFI, ODFL]
 - **Foreign filers' EDGAR history starts at the US listing.** Record reporting-currency switches and keep an FX reference series for any manually entered earlier data. For non-SEC issuers, confirm EDGAR holds only F-6 ADR CIKs, say so in header row 3, and source from the home regulator's filings. [TFI, RBA, RMS]
+- **Script-parsed releases with provenance.** Where a company's release tables are regular, parse them by script into table records that keep the caption, the column header and every numeric cell, and map them to model keys in a separate step. Each value then carries its filing, table, caption and column, the ledger is generated, and a correction is a rerun. Keep the printed value and the occurrence number of repeated captions in the provenance, and give every filing figure behind a derived cell its own record. [EFX]
+- **Blank cells shift columns in the text conversion.** A blank table cell is dropped, so a row can print fewer cells than the header has columns (an adjusting item with no current-year amount; a segment row without a local-currency figure). Check the row length before reading a column by position, and confirm with the table total. [EFX]
+- **Q&A tables may be on an adjusted basis.** When a release's supplementary revenue table shows adjusted revenue for a period, take GAAP revenue by line from the reconciliation table and cite that table. [EFX]
+- **The XBRL company-facts URL needs the 10-digit zero-padded CIK.** [EFX]
 - **Derivations when releases are thin:**
   - Acquired sales = (total growth % − organic growth %) × prior-year revenue. [KRMN]
   - Working capital from a single-line CFO = CFO − NI − D&A − SBC − deferred tax, using XBRL for the components and noting missing tags. [WWD]

@@ -1,0 +1,608 @@
+{
+ "build_date": "2026-12-08",
+ "passes": [
+  {
+   "pass": 1,
+   "date": "2026-12-08",
+   "scope": 6841,
+   "tier1": "6,841 cells: workbook = data = ledger, 0 mismatches; 1,328 XBRL comparisons, 18 differences, all on re-presented bases (2008, 2012, FY2016 cash flow, Q1–Q3 2020)",
+   "tier2": "6,488 filing figures (every figure behind every cell, incl. the inputs of derived cells) re-read blind by 16 verifier agents, grouped by filing; 1 difference",
+   "tier3": "Tier 3: check_data.py 1,423 checks, 6 documented exceptions (Σ quarters ≠ FY: four 2014 segment lines on two structures; adjusted net income 2021 and 2023, ±0.5 company rounding); 926 derived cells recomputed from their stated filing figures, 0 differences; workbook check rows all 0. Tier 4: 5,461 release lines compared with the 10-Q / 10-K (three statements already taken from the filing: Q3 2013 income statement, FY2016 cash flow, FY2023 balance sheet), 0 unexplained differences",
+   "found": 1,
+   "corrected": 0,
+   "open": 0,
+   "summary": "One difference: Q3-16 release, Reconciliation B, \"Accrual for certain legal claims (3)\", 2016 column. The cell is blank; the verifier returned null, the ledger takes nil, and the printed total proves it (132.8 + 55.3 + 24.0 + 70.6 + 6.3 = 289.0). Classified as verifier convention (blank cell); no data change. Three figures added to the provenance of derived cells in this pass (Q4-13 / FY2013 \"Collection of certain reserved 2012 billings\"; Q3-13 release total D&A) were first read in pass 2. Forecast-driving filing inputs (guidance, debt table and maturities, amortization schedule, dividend, deal terms, share count) re-read blind by a separate verifier: all agree."
+  },
+  {
+   "pass": 2,
+   "date": "2026-12-08",
+   "scope": 6841,
+   "tier1": "6,841 cells, 0 mismatches (after a full rebuild); XBRL comparison unchanged",
+   "tier2": "820 figures re-read by two verifiers that had not seen them: all figures of 8 filings drawn at random (seed 20261208), the Q3-16 Reconciliation B table, and the three figures new in pass 1; 0 differences",
+   "tier3": "Tier 3: check_data.py 1,423 checks, 6 documented exceptions (Σ quarters ≠ FY: four 2014 segment lines on two structures; adjusted net income 2021 and 2023, ±0.5 company rounding); 926 derived cells recomputed from their stated filing figures, 0 differences; workbook check rows all 0. Tier 4: 5,461 release lines compared with the 10-Q / 10-K (three statements already taken from the filing: Q3 2013 income statement, FY2016 cash flow, FY2023 balance sheet), 0 unexplained differences",
+   "found": 0,
+   "corrected": 0,
+   "open": 0,
+   "summary": "Clean pass: nothing to correct. The blank cell of pass 1 was again reported as blank. Loop stopped after pass 2."
+  }
+ ],
+ "corrections": [],
+ "exceptions": [
+  {
+   "item": "Σ quarters vs fiscal year: U.S. Information Solutions and International revenue and operating income",
+   "period": "2014",
+   "diff": "19.0 / 10.0 / 5.5 / 3.0",
+   "reason": "Not a source difference. Q1–Q3 2014 were re-presented only on the Q1-15 structure and FY2014 / Q4-14 only on the Q4-15 (Global Consumer Solutions) structure; both are shown as filed (2015 releases, prior-year columns)."
+  },
+  {
+   "item": "Σ quarters vs fiscal year: adjusted net income",
+   "period": "2021, 2023",
+   "diff": "−0.5 / +0.4",
+   "reason": "Not a source difference. The company computes the full-year figure from full-year amounts; the quarterly figures are as released (Reconciliation A of each release)."
+  }
+ ],
+ "filings": [
+  {
+   "form": "8-K",
+   "period": "2006",
+   "filed": "2007-01-31",
+   "acc": "0001104659-07-006183",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000110465907006183/a07-2988_1ex99d1.htm",
+   "rows": 62
+  },
+  {
+   "form": "8-K",
+   "period": "2007",
+   "filed": "2008-02-04",
+   "acc": "0001104659-08-006953",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000110465908006953/a08-4457_1ex99d1.htm",
+   "rows": 86
+  },
+  {
+   "form": "8-K",
+   "period": "2008",
+   "filed": "2009-02-04",
+   "acc": "0001104659-09-006441",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000110465909006441/a09-4374_1ex99d1.htm",
+   "rows": 84
+  },
+  {
+   "form": "8-K",
+   "period": "2009",
+   "filed": "2010-02-03",
+   "acc": "0001104659-10-004699",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000110465910004699/a10-2875_1ex99d1.htm",
+   "rows": 46
+  },
+  {
+   "form": "8-K",
+   "period": "2010",
+   "filed": "2011-02-09",
+   "acc": "0001144204-11-006986",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420411006986/v210353_ex99-1.htm",
+   "rows": 93
+  },
+  {
+   "form": "10-K",
+   "period": "2010",
+   "filed": "2011-02-23",
+   "acc": "0001144204-11-010496",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420411010496/v209688_10k.htm",
+   "rows": 30
+  },
+  {
+   "form": "8-K",
+   "period": "2011",
+   "filed": "2012-02-08",
+   "acc": "0001144204-12-006634",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420412006634/v301580_ex99-1.htm",
+   "rows": 68
+  },
+  {
+   "form": "10-K",
+   "period": "2011",
+   "filed": "2012-02-23",
+   "acc": "0001144204-12-010639",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420412010639/v244511_10k.htm",
+   "rows": 15
+  },
+  {
+   "form": "8-K",
+   "period": "2012",
+   "filed": "2013-02-06",
+   "acc": "0001144204-13-006455",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420413006455/v334064_ex99-1.htm",
+   "rows": 44
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-13",
+   "filed": "2013-04-24",
+   "acc": "0001144204-13-023618",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420413023618/v342220_ex99-1.htm",
+   "rows": 100
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-13",
+   "filed": "2013-07-24",
+   "acc": "0001144204-13-040933",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420413040933/v350605_ex99-1.htm",
+   "rows": 103
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-13",
+   "filed": "2013-10-23",
+   "acc": "0001144204-13-056440",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420413056440/v357892_ex99-1.htm",
+   "rows": 27
+  },
+  {
+   "form": "10-Q",
+   "period": "Q3-13",
+   "filed": "2013-11-06",
+   "acc": "0001144204-13-059304",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420413059304/v357143_10q.htm",
+   "rows": 76
+  },
+  {
+   "form": "8-K",
+   "period": "2013, Q4-13",
+   "filed": "2014-02-13",
+   "acc": "0001144204-14-008569",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420414008569/v367939_ex99-1.htm",
+   "rows": 169
+  },
+  {
+   "form": "10-K",
+   "period": "2012, 2013",
+   "filed": "2014-02-28",
+   "acc": "0001144204-14-012238",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420414012238/v368092_10k.htm",
+   "rows": 48
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-14",
+   "filed": "2014-04-23",
+   "acc": "0001144204-14-024287",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420414024287/v375551_ex99-1.htm",
+   "rows": 79
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-14",
+   "filed": "2014-07-23",
+   "acc": "0001144204-14-044444",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420414044444/v384403_ex99-1.htm",
+   "rows": 80
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-14",
+   "filed": "2014-10-22",
+   "acc": "0001144204-14-062352",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420414062352/v391792_ex99-1.htm",
+   "rows": 85
+  },
+  {
+   "form": "8-K",
+   "period": "2014, Q4-14",
+   "filed": "2015-02-11",
+   "acc": "0001628280-15-000609",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000162828015000609/a2014q48-kexhibit991.htm",
+   "rows": 114
+  },
+  {
+   "form": "10-K",
+   "period": "2014",
+   "filed": "2015-02-25",
+   "acc": "0001628280-15-001024",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000162828015001024/efx10k20141231.htm",
+   "rows": 15
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-15",
+   "filed": "2015-04-22",
+   "acc": "0001628280-15-002860",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000162828015002860/exhibit991-4222015.htm",
+   "rows": 96
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-15",
+   "filed": "2015-07-22",
+   "acc": "0000033185-15-000014",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318515000014/exhibit99106302015.htm",
+   "rows": 98
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-15",
+   "filed": "2015-10-21",
+   "acc": "0000033185-15-000025",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318515000025/exhibit99109302015.htm",
+   "rows": 98
+  },
+  {
+   "form": "8-K",
+   "period": "2015, Q4-15",
+   "filed": "2016-02-10",
+   "acc": "0000033185-16-000032",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318516000032/a2015q48-kexhibit991.htm",
+   "rows": 162
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-16",
+   "filed": "2016-04-27",
+   "acc": "0000033185-16-000042",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318516000042/exhibit99103312016.htm",
+   "rows": 133
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-16",
+   "filed": "2016-07-27",
+   "acc": "0000033185-16-000051",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318516000051/exhibit99106302016.htm",
+   "rows": 135
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-16",
+   "filed": "2016-10-26",
+   "acc": "0000033185-16-000055",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318516000055/exhibit99120160930.htm",
+   "rows": 135
+  },
+  {
+   "form": "8-K",
+   "period": "2016, Q4-16",
+   "filed": "2017-02-08",
+   "acc": "0000033185-17-000004",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318517000004/a2016q48-kexhibit991.htm",
+   "rows": 204
+  },
+  {
+   "form": "10-K",
+   "period": "2016",
+   "filed": "2017-02-22",
+   "acc": "0000033185-17-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318517000008/efx10k20161231.htm",
+   "rows": 36
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-17",
+   "filed": "2017-04-26",
+   "acc": "0000033185-17-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318517000013/exhibit99120170331.htm",
+   "rows": 109
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-17",
+   "filed": "2017-07-26",
+   "acc": "0000033185-17-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318517000021/exhibit99120170630.htm",
+   "rows": 108
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-17",
+   "filed": "2017-11-09",
+   "acc": "0000033185-17-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318517000033/exhibit99120170930.htm",
+   "rows": 111
+  },
+  {
+   "form": "8-K",
+   "period": "2017, Q4-17",
+   "filed": "2018-03-01",
+   "acc": "0000033185-18-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318518000013/a2017q48-kexhibit991.htm",
+   "rows": 191
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-18",
+   "filed": "2018-04-25",
+   "acc": "0000033185-18-000017",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318518000017/exhibit99120180331.htm",
+   "rows": 108
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-18",
+   "filed": "2018-07-25",
+   "acc": "0000033185-18-000025",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318518000025/exhibit99120180630.htm",
+   "rows": 109
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-18",
+   "filed": "2018-10-24",
+   "acc": "0000033185-18-000039",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318518000039/exhibit99120180930.htm",
+   "rows": 113
+  },
+  {
+   "form": "8-K",
+   "period": "2018, Q4-18",
+   "filed": "2019-02-20",
+   "acc": "0000033185-19-000004",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318519000004/a2018q48-kexhibit991.htm",
+   "rows": 192
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-19",
+   "filed": "2019-05-10",
+   "acc": "0000033185-19-000014",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318519000014/exhibit99120190331.htm",
+   "rows": 112
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-19",
+   "filed": "2019-07-24",
+   "acc": "0000033185-19-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318519000022/exhibit99120190630.htm",
+   "rows": 109
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-19",
+   "filed": "2019-10-23",
+   "acc": "0000033185-19-000030",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318519000030/exhibit99120190930.htm",
+   "rows": 110
+  },
+  {
+   "form": "8-K",
+   "period": "2019, Q4-19",
+   "filed": "2020-02-12",
+   "acc": "0000033185-20-000004",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318520000004/a2019q48-kexhibit991.htm",
+   "rows": 189
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-20",
+   "filed": "2020-04-20",
+   "acc": "0000033185-20-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318520000024/exhibit99120200331.htm",
+   "rows": 91
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-20",
+   "filed": "2020-07-22",
+   "acc": "0000033185-20-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318520000038/exhibit99120200630.htm",
+   "rows": 88
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-20",
+   "filed": "2020-10-21",
+   "acc": "0000033185-20-000049",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318520000049/exhibit99120200930.htm",
+   "rows": 89
+  },
+  {
+   "form": "8-K",
+   "period": "2020, Q4-20",
+   "filed": "2021-02-10",
+   "acc": "0000033185-21-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318521000013/a2020q48-kexhibit991.htm",
+   "rows": 167
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-21",
+   "filed": "2021-04-21",
+   "acc": "0000033185-21-000030",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318521000030/exhibit99120210331.htm",
+   "rows": 88
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-21",
+   "filed": "2021-07-21",
+   "acc": "0000033185-21-000039",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318521000039/exhibit99120210630.htm",
+   "rows": 89
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-21",
+   "filed": "2021-10-20",
+   "acc": "0000033185-21-000051",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318521000051/exhibit99120210930.htm",
+   "rows": 89
+  },
+  {
+   "form": "8-K",
+   "period": "2021, Q4-21",
+   "filed": "2022-02-09",
+   "acc": "0000033185-22-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318522000006/a2021q48-kexhibit991.htm",
+   "rows": 271
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-22",
+   "filed": "2022-04-20",
+   "acc": "0000033185-22-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318522000019/exhibit99120220331.htm",
+   "rows": 120
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-22",
+   "filed": "2022-07-20",
+   "acc": "0000033185-22-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318522000038/exhibit99120220630.htm",
+   "rows": 121
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-22",
+   "filed": "2022-10-19",
+   "acc": "0000033185-22-000054",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318522000054/exhibit99120220930.htm",
+   "rows": 124
+  },
+  {
+   "form": "8-K",
+   "period": "2022, Q4-22",
+   "filed": "2023-02-08",
+   "acc": "0000033185-23-000004",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318523000004/a2022q48-kexhibit991.htm",
+   "rows": 222
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-23",
+   "filed": "2023-04-19",
+   "acc": "0000033185-23-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318523000019/exhibit99120230331.htm",
+   "rows": 109
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-23",
+   "filed": "2023-07-19",
+   "acc": "0000033185-23-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318523000029/exhibit99120230630.htm",
+   "rows": 111
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-23",
+   "filed": "2023-10-18",
+   "acc": "0000033185-23-000040",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318523000040/exhibit99120230930.htm",
+   "rows": 113
+  },
+  {
+   "form": "8-K",
+   "period": "2023, Q4-23",
+   "filed": "2024-02-07",
+   "acc": "0000033185-24-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318524000008/a2023q48-kexhibit991.htm",
+   "rows": 108
+  },
+  {
+   "form": "10-K",
+   "period": "2023, Q4-23",
+   "filed": "2024-02-22",
+   "acc": "0000033185-24-000017",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318524000017/efx-20231231.htm",
+   "rows": 86
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-24",
+   "filed": "2024-04-17",
+   "acc": "0000033185-24-000025",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318524000025/exhibit99120240331.htm",
+   "rows": 100
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-24",
+   "filed": "2024-07-17",
+   "acc": "0000033185-24-000042",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318524000042/exhibit99120240630.htm",
+   "rows": 100
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-24",
+   "filed": "2024-10-16",
+   "acc": "0000033185-24-000055",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318524000055/exhibit99120240930.htm",
+   "rows": 100
+  },
+  {
+   "form": "8-K",
+   "period": "2024, Q4-24",
+   "filed": "2025-02-06",
+   "acc": "0000033185-25-000009",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318525000009/a2024q48-kexhibit991.htm",
+   "rows": 169
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-25",
+   "filed": "2025-04-22",
+   "acc": "0000033185-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318525000035/exhibit99120250331.htm",
+   "rows": 118
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-25",
+   "filed": "2025-07-22",
+   "acc": "0000033185-25-000049",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318525000049/exhibit99120250630.htm",
+   "rows": 120
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-25",
+   "filed": "2025-10-21",
+   "acc": "0000033185-25-000061",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318525000061/exhibit99120250930.htm",
+   "rows": 122
+  },
+  {
+   "form": "8-K",
+   "period": "2025, Q4-25",
+   "filed": "2026-02-04",
+   "acc": "0000033185-26-000004",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000004/a2025q48-kexhibit991.htm",
+   "rows": 215
+  },
+  {
+   "form": "8-K",
+   "period": "Q1-26",
+   "filed": "2026-04-21",
+   "acc": "0000033185-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000016/exhibit99120260331.htm",
+   "rows": 110
+  },
+  {
+   "form": "8-K",
+   "period": "Q2-26",
+   "filed": "2026-07-21",
+   "acc": "0000033185-26-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000024/exhibit99120260630.htm",
+   "rows": 110
+  },
+  {
+   "form": "8-K",
+   "period": "Q3-26",
+   "filed": "2026-10-20",
+   "acc": "0000033185-26-000037",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000037/exhibit99120260930.htm",
+   "rows": 94
+  },
+  {
+   "form": "10-Q",
+   "period": "2025, Q4-25, Q3-26",
+   "filed": "2026-10-20",
+   "acc": "0000033185-26-000044",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000044/efx-20260930.htm",
+   "rows": 3
+  }
+ ],
+ "result": "PASS — 6,841 hard-coded historical cells, 6,841 verified, 0 open, 0 corrections, 0 cell-level exceptions after 2 passes (6,491 filing figures in 70 filings re-read blind; 1 verifier difference explained).",
+ "gate": "Gate: python3 models/tools/source_audit.py models/EFX_Model.xlsx models/efx_build/audit/source_ledger.csv --pass 2 → exit 0."
+}

@@ -3,7 +3,7 @@
 **Building a new model?** Start with [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md) for the process and master checklist. Then read the entries for similar companies in [`MODEL_LESSONS.md`](MODEL_LESSONS.md), which records the nuances of every model built so far. Start from [`templates/ESE_Model.xlsx`](templates/ESE_Model.xlsx) with [`templates/ESE_TEMPLATE_GUIDE.md`](templates/ESE_TEMPLATE_GUIDE.md), and check the result with [`tools/`](tools). The request to paste is [`prompts/BUILD_MODEL_PROMPT.md`](prompts/BUILD_MODEL_PROMPT.md); the Bloomberg follow-up for Excel is [`prompts/BLOOMBERG_REFRESH_PROMPT.md`](prompts/BLOOMBERG_REFRESH_PROMPT.md).
 
 ## Model index
-All models are on this branch. The template lineage runs Moog → DSV → HII → RBA → TDY → MLM → ESE. ★ marks builds on the 6-Oct-2026 MLM template with a full build kit; prefer them as script references. None of them has the ESE template's new tabs yet.
+All models are on this branch. The template lineage runs Moog → DSV → HII → RBA → TDY → MLM → ESE. ★ marks builds on the 6-Oct-2026 MLM template with a full build kit; prefer them as script references. EFX is the first build with the ESE template's new tabs and the source-verification ledger; use its kit for those.
 
 | Ticker | Company | Template | Workbook | Build kit / rebuild |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@ All models are on this branch. The template lineage runs Moog → DSV → HII �
 | BWXT | BWX Technologies | MLM | `BWXT_Model.xlsx` | workbook only |
 | CW | Curtiss-Wright | MLM | `CW_Model.xlsx` | workbook only |
 | WWD | Woodward ★ (first build on the playbook) | MLM (6-Oct) | `WWD_Model.xlsx` | `wwd_build/`: `python3 build.py --snap --recalc` |
+| EFX | Equifax ★ (first build on the ESE template, with Source Audit) | ESE (5-Dec) | `EFX_Model.xlsx` | `efx_build/`: `python3 build.py --snap --recalc` |
 | ESE | ESCO Technologies (template source) | ESE (5-Dec) | `templates/ESE_Model.xlsx` | workbook only (it is the current template; built outside this repo) |
 
 Kit paths are relative to `models/`. Every kit README gives its sources, basis and full rebuild steps. Recalculation needs LibreOffice Calc and the xlsx skill's `recalc.py` (set `XLSX_RECALC` or `RECALC_SCRIPT`). For a "workbook only" model, its basis notes, Modelling Notes column and cell comments are the documentation; `MODEL_LESSONS.md` summarises them.

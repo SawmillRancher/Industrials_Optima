@@ -1,0 +1,214 @@
+{
+ "_about": "Equifax items that are not machine-extracted from the release tables: corrections, layout exceptions, guidance, debt terms, deal facts, share price. Every entry carries its source.",
+ "segrev_adjusted": {
+  "Q4-13": {
+   "amount": 7.2,
+   "label": "Collection of certain reserved 2012 billings",
+   "locator": "Q4-13 release, Reconciliation B (Revenue 578.5 vs adjusted revenue 571.3) and Reconciliation C (USCIS revenue); the Q&A revenue table shows adjusted revenue only"
+  },
+  "2013": {
+   "amount": 7.2,
+   "label": "Collection of certain reserved 2012 billings",
+   "locator": "Q4-13 release, Reconciliation B, twelve months (Revenue 2,303.9 vs adjusted revenue 2,296.7); the Q&A revenue table shows adjusted revenue only"
+  }
+ },
+ "segoi_manual": {
+  "2013": {
+   "form": "10-K",
+   "acc": "0001144204-14-012238",
+   "filed": "2014-02-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420414012238/v368092_10k.htm",
+   "table": "Notes to Consolidated Financial Statements, Segment Information: Operating income (Twelve Months Ended December 31)",
+   "col": "2013",
+   "why": "the Q4-13 release shows adjusted operating income by segment only",
+   "values": {
+    "us": [
+     397.8,
+     "U.S. Consumer Information Solutions"
+    ],
+    "in": [
+     148.1,
+     "International"
+    ],
+    "ws": [
+     142.6,
+     "Workforce Solutions"
+    ],
+    "gcs": [
+     58.6,
+     "North America Personal Solutions"
+    ],
+    "nacs": [
+     21.4,
+     "North America Commercial Solutions"
+    ],
+    "corp": [
+     -157.3,
+     "General Corporate Expense"
+    ],
+    "tot": [
+     611.2,
+     "Total operating income"
+    ]
+   }
+  },
+  "Q3-13": {
+   "form": "10-Q",
+   "acc": "0001144204-13-059304",
+   "filed": "2013-11-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420413059304/v357143_10q.htm",
+   "table": "Notes to Consolidated Financial Statements, Segment Information: Operating income (Three Months Ended September 30)",
+   "col": "2013",
+   "why": "the 10-Q added 7.7 of amortization to the released Q3-13 figures (U.S. Consumer Information Solutions 103.5 -> 95.8; total 157.7 -> 150.0)",
+   "values": {
+    "us": [
+     95.8,
+     "U.S. Consumer Information Solutions"
+    ],
+    "tot": [
+     150.0,
+     "Total operating income"
+    ]
+   }
+  },
+  "2012": {
+   "form": "10-K",
+   "acc": "0001144204-14-012238",
+   "filed": "2014-02-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000114420414012238/v368092_10k.htm",
+   "table": "Notes to Consolidated Financial Statements, Segment Information: Operating income (Twelve Months Ended December 31)",
+   "col": "2012",
+   "why": "2012 re-presented for the 2013 discontinued operations; the Q4-13 release shows segment operating income on an adjusted basis only",
+   "values": {
+    "us": [
+     345.2,
+     "U.S. Consumer Information Solutions"
+    ],
+    "in": [
+     143.8,
+     "International"
+    ],
+    "ws": [
+     106.6,
+     "Workforce Solutions"
+    ],
+    "gcs": [
+     50.4,
+     "North America Personal Solutions"
+    ],
+    "nacs": [
+     19.8,
+     "North America Commercial Solutions"
+    ],
+    "corp": [
+     -185.8,
+     "General Corporate Expense"
+    ],
+    "tot": [
+     480.0,
+     "Total operating income"
+    ]
+   }
+  }
+ },
+ "ngaap_manual": {
+  "2006": {
+   "form": "8-K",
+   "acc": "0001104659-07-006183",
+   "filed": "2007-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/33185/000110465907006183/a07-2988_1ex99d1.htm",
+   "table": "Reconciliation A: consolidated pretax income to pretax income, excluding certain items; net income; diluted EPS (Twelve Months Ended December 31, 2006)",
+   "col": "Net of Tax (Diluted EPS column for the per-share figure)",
+   "why": "2006 layout (pretax / net of tax / diluted EPS columns) is not read by the table parser",
+   "basis": "net of tax",
+   "start": [
+    274.5,
+    "Income from continuing operations"
+   ],
+   "items": {
+    "restr": [
+     [
+      4.0,
+      "Charge related to organizational realignment (1)"
+     ]
+    ],
+    "legal": [
+     [
+      -14.1,
+      "Litigation settlement (5)"
+     ],
+     [
+      5.6,
+      "Loss contingencies (2)"
+     ]
+    ],
+    "taxd": [
+     [
+      -9.5,
+      "Income tax benefit (3)"
+     ]
+    ]
+   },
+   "ni": [
+    260.5,
+    "Income from continuing operations, excluding the charge related to organizational realignment and certain litigation and tax matters"
+   ],
+   "eps": [
+    2.01,
+    "Income from continuing operations, excluding the charge related to organizational realignment and certain litigation and tax matters"
+   ]
+  }
+ },
+ "check_exceptions": {
+  "2021|sum of quarters = FY: a_ni": "adjusted net income for the year is computed by the company from full-year figures; the four quarterly figures as released sum to 0.5 less (rounding of the tax effect of adjustments)",
+  "2023|sum of quarters = FY: a_ni": "adjusted net income for the year is computed by the company from full-year figures; the four quarterly figures as released sum to 0.4 more (rounding of the tax effect of adjustments)",
+  "2014|sum of quarters = FY: sr_us": "Q1-Q3 2014 were re-presented only on the Q1-15 segment structure and FY2014 / Q4-14 only on the Q4-15 (Global Consumer Solutions) structure; the company never published Q1-Q3 2014 on the GCS structure",
+  "2014|sum of quarters = FY: sr_in": "Q1-Q3 2014 were re-presented only on the Q1-15 segment structure and FY2014 / Q4-14 only on the Q4-15 (Global Consumer Solutions) structure; the company never published Q1-Q3 2014 on the GCS structure",
+  "2014|sum of quarters = FY: so_us": "Q1-Q3 2014 were re-presented only on the Q1-15 segment structure and FY2014 / Q4-14 only on the Q4-15 (Global Consumer Solutions) structure; the company never published Q1-Q3 2014 on the GCS structure",
+  "2014|sum of quarters = FY: so_in": "Q1-Q3 2014 were re-presented only on the Q1-15 segment structure and FY2014 / Q4-14 only on the Q4-15 (Global Consumer Solutions) structure; the company never published Q1-Q3 2014 on the GCS structure"
+ },
+ "manual_values": {
+  "Q3-26": {
+   "ds_cp": {
+    "form": "10-Q",
+    "acc": "0000033185-26-000044",
+    "filed": "2026-10-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000044/efx-20260930.htm",
+    "table": "Notes to Consolidated Financial Statements, Debt: debt outstanding table",
+    "label": "Commercial paper",
+    "value": 149.0,
+    "col": "September 30, 2026"
+   }
+  },
+  "2025": {
+   "ds_cp": {
+    "form": "10-Q",
+    "acc": "0000033185-26-000044",
+    "filed": "2026-10-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000044/efx-20260930.htm",
+    "table": "Notes to Consolidated Financial Statements, Debt: debt outstanding table",
+    "label": "Commercial paper",
+    "value": 762.0,
+    "col": "December 31, 2025"
+   }
+  },
+  "Q4-25": {
+   "ds_cp": {
+    "form": "10-Q",
+    "acc": "0000033185-26-000044",
+    "filed": "2026-10-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000044/efx-20260930.htm",
+    "table": "Notes to Consolidated Financial Statements, Debt: debt outstanding table",
+    "label": "Commercial paper",
+    "value": 762.0,
+    "col": "December 31, 2025"
+   }
+  }
+ },
+ "price": {
+  "px": 182.0,
+  "date": "2026-12-08",
+  "source": "user-provided share price ($182 as of 8-Dec-2026)"
+ },
+ "bloomberg_segment_ids": {}
+}
