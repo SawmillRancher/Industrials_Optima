@@ -1,6 +1,11 @@
-"""QA a recalculated model built on the MLM template: list formula errors on every sheet and every check row that is not zero.
+"""QA a recalculated model: list formula errors on every sheet and every check row that is not zero.
 
-Usage: python3 inspect_model.py <recalculated.xlsx> [--tol 0.001]
+Usage: python3 inspect_model.py <recalculated.xlsx> [--tol 0.001] [--strict]
+
+Bloomberg tabs: "Historical Valuation" and "Comps" are filled by live Bloomberg add-in formulas, which return errors when the
+file is recalculated without a terminal (LibreOffice, or Excel off-Bloomberg). Errors on those two sheets are reported as
+"BBG-PENDING" and do not fail the gate. Errors anywhere else always fail. Use --strict after the Bloomberg refresh: then only
+#N/A on those sheets is tolerated (chart helper columns use NA() for gaps, and Bloomberg returns #N/A for missing data).
 
 Check rows are Model-sheet rows whose label (column B) contains "Check" or "tie-out". Only the period columns are scanned:
 column C up to the column before the "Modelling Notes" header in row 6. The DuPont "Margin × Turnover × Tax burden = ROIC" row
@@ -24,16 +29,24 @@ def period_columns(ws):
     return range(3, last + 1)
 
 
-def main(path, tol):
+BBG_SHEETS = ('Historical Valuation', 'Comps')
+
+
+def main(path, tol, strict=False):
     wb = openpyxl.load_workbook(path, data_only=True)
-    errs = defaultdict(list)
+    errs, pending = defaultdict(list), defaultdict(list)
     for name in wb.sheetnames:
         for row in wb[name].iter_rows():
             for c in row:
-                if isinstance(c.value, str) and c.value.startswith('#'):
-                    errs[name].append(c.coordinate)
+                if isinstance(c.value, str) and c.value.startswith('#') and c.value.rstrip().endswith(('!', '?', '/A')):
+                    if name in BBG_SHEETS and (not strict or c.value.startswith('#N/A')):
+                        pending[name].append(c.coordinate)
+                    else:
+                        errs[name].append(c.coordinate)
     for k, v in errs.items():
         print('ERR', k, len(v), v[:40])
+    for k, v in pending.items():
+        print('BBG-PENDING' if not strict else 'BBG #N/A (tolerated)', k, len(v))
 
     ws = wb['Model']
     hdr = {c: ws.cell(6, c).value for c in range(1, ws.max_column + 1)}
@@ -59,6 +72,8 @@ def main(path, tol):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
+    strict = '--strict' in args
+    args = [a for a in args if a != '--strict']
     tol = 0.001
     if '--tol' in args:
         i = args.index('--tol')
@@ -66,4 +81,4 @@ if __name__ == '__main__':
         del args[i:i + 2]
     if len(args) != 1:
         sys.exit(__doc__)
-    sys.exit(main(args[0], tol))
+    sys.exit(main(args[0], tol, strict))

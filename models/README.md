@@ -1,9 +1,9 @@
 # Company models
 
-**Building a new model?** Start with [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md) for the process and master checklist. Then read the entries for similar companies in [`MODEL_LESSONS.md`](MODEL_LESSONS.md), which records the nuances of every model built so far. Start from [`templates/MLM_Model.xlsx`](templates/MLM_Model.xlsx) and check the result with [`tools/`](tools).
+**Building a new model?** Start with [`MODEL_BUILD_PLAYBOOK.md`](MODEL_BUILD_PLAYBOOK.md) for the process and master checklist. Then read the entries for similar companies in [`MODEL_LESSONS.md`](MODEL_LESSONS.md), which records the nuances of every model built so far. Start from [`templates/ESE_Model.xlsx`](templates/ESE_Model.xlsx) with [`templates/ESE_TEMPLATE_GUIDE.md`](templates/ESE_TEMPLATE_GUIDE.md), and check the result with [`tools/`](tools). The request to paste is [`prompts/BUILD_MODEL_PROMPT.md`](prompts/BUILD_MODEL_PROMPT.md); the Bloomberg follow-up for Excel is [`prompts/BLOOMBERG_REFRESH_PROMPT.md`](prompts/BLOOMBERG_REFRESH_PROMPT.md).
 
 ## Model index
-All models are on this branch. The template lineage runs Moog → DSV → HII → RBA → TDY → MLM. ★ marks builds on the current MLM template (6-Oct-2026) with a full build kit; prefer them as references.
+All models are on this branch. The template lineage runs Moog → DSV → HII → RBA → TDY → MLM → ESE. ★ marks builds on the 6-Oct-2026 MLM template with a full build kit; prefer them as script references. None of them has the ESE template's new tabs yet.
 
 | Ticker | Company | Template | Workbook | Build kit / rebuild |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@ All models are on this branch. The template lineage runs Moog → DSV → HII �
 | BWXT | BWX Technologies | MLM | `BWXT_Model.xlsx` | workbook only |
 | CW | Curtiss-Wright | MLM | `CW_Model.xlsx` | workbook only |
 | WWD | Woodward ★ (first build on the playbook) | MLM (6-Oct) | `WWD_Model.xlsx` | `wwd_build/`: `python3 build.py --snap --recalc` |
+| ESE | ESCO Technologies (template source) | ESE (5-Dec) | `templates/ESE_Model.xlsx` | workbook only (it is the current template; built outside this repo) |
 
 Kit paths are relative to `models/`. Every kit README gives its sources, basis and full rebuild steps. Recalculation needs LibreOffice Calc and the xlsx skill's `recalc.py` (set `XLSX_RECALC` or `RECALC_SCRIPT`). For a "workbook only" model, its basis notes, Modelling Notes column and cell comments are the documentation; `MODEL_LESSONS.md` summarises them.
 
@@ -49,9 +50,15 @@ Kit paths are relative to `models/`. Every kit README gives its sources, basis a
 |---|---|
 | `MODEL_BUILD_PLAYBOOK.md` | Process, master checklist, adaptation guide, pitfalls |
 | `MODEL_LESSONS.md` | Per-model nuances and reusable lessons from all builds |
-| `templates/MLM_Model.xlsx` | Canonical template workbook (6-Oct-2026 MLM version: reworked DCF, Bull-Base-Bear buyback rows) |
+| `templates/ESE_Model.xlsx` | Current template workbook (ESCO, 5-Dec-2026): MLM layout plus Model vs. Consensus, CAP DCF, Historical Valuation, Comps, Data Sources |
+| `templates/ESE_TEMPLATE_GUIDE.md` | How to adapt the new section and tabs, the two-stage Bloomberg split, the Source Audit tab |
+| `templates/MLM_Model.xlsx` | Previous template (6-Oct-2026 MLM version), kept so the older kits rebuild |
+| `prompts/BUILD_MODEL_PROMPT.md` | The request to paste to build a model for any company (Stage 1, Claude Code) |
+| `prompts/BLOOMBERG_REFRESH_PROMPT.md` | The follow-up to run in Excel on a Bloomberg machine (Stage 2) |
 | `templates/NEW_MODEL_README_TEMPLATE.md` | Fill-in README for each new build kit |
 | `templates/EXTRACTION_SCHEMA_TEMPLATE.md` | Per-period extraction schema, basis rules and self-checks |
-| `tools/inspect_model.py` | Lists formula errors and non-zero check rows in a recalculated model |
+| `tools/inspect_model.py` | Lists formula errors and non-zero check rows in a recalculated model; Bloomberg-tab errors are reported separately (`--strict` after the refresh) |
 | `tools/cyc.py` | Scans the Model sheet for circular references |
-| `tools/residue_scan.py` | Finds leftover template-company or other-model text in every sheet's values and cell comments |
+| `tools/residue_scan.py` | Finds leftover template-company or other-model text in every sheet's values, formula text and cell comments |
+| `tools/xref_check.py` | Lists every cross-tab reference with the line it lands on; flags empty targets and `#REF!` |
+| `tools/source_audit.py` | Source-verification gate: every hard-coded historical number has a verified ledger row |
